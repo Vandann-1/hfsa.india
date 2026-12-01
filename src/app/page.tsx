@@ -7,6 +7,7 @@ import CTASection from "@/components/ui/CTASection";
 import ServiceCard from "@/components/ui/ServiceCard";
 import CourseCard from "@/components/ui/CourseCard";
 import ArticleCard from "@/components/ui/ArticleCard";
+import HeroSlider from "@/components/ui/HeroSlider";
 import { api } from "@/lib/api";
 import {
   ShieldCheck,
@@ -116,158 +117,8 @@ export default async function HomePage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* SECTION 1: HERO with Navy #004B87 and Food Safety Green #4CAF50 */}
-        <section className="relative overflow-hidden bg-surface-offwhite py-14 sm:py-20 lg:py-24 border-b border-surface-border">
-          {/* Subtle mesh background */}
-          <div className="absolute inset-0 hero-mesh-gradient pointer-events-none" />
-
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              
-              {/* Left Column: Headline & Value Proposition */}
-              <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e8f5e9] border border-fresh-200 text-xs font-bold text-[#2e7d32]">
-                  <span className="w-2 h-2 rounded-full bg-[#4CAF50] animate-pulse"></span>
-                  <ShieldCheck className="w-4 h-4 text-[#2e7d32]" />
-                  <span>Haridra Food Safety Assurance Pvt. Ltd.</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black text-black tracking-tight leading-[1.12]">
-                  Elevating Food Safety Through{" "}
-                  <span className="text-[#004B87]">Scientific Rigor,</span>{" "}
-                  <span className="text-[#4CAF50]">Quality</span> & Audits.
-                </h1>
-
-                <p className="text-base sm:text-lg text-gray-800 font-medium leading-relaxed max-w-2xl">
-                  Empowering food manufacturers, commercial kitchens, students, and QA professionals with science-backed technical advisory, independent hygiene inspections, and EOSH UK-accredited professional education.
-                </p>
-
-                {/* CTAs */}
-                <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center gap-2 bg-[#4CAF50] hover:bg-[#388e3c] text-white font-bold px-7 py-3.5 rounded-xl shadow-soft-md hover:shadow-soft-lg transition-all text-sm"
-                  >
-                    <span>Request a Consultation</span>
-                    <ArrowRight className="w-4 h-4 text-white" />
-                  </Link>
-
-                  <Link
-                    href="/training-programs"
-                    className="inline-flex items-center justify-center gap-2 bg-white border-2 border-black hover:bg-black hover:text-white text-black font-bold px-6 py-3.5 rounded-xl shadow-soft-sm transition-all text-sm"
-                  >
-                    <GraduationCap className="w-4 h-4 text-[#4CAF50]" />
-                    <span>Explore Training Catalog</span>
-                  </Link>
-                </div>
-
-                {/* Trust and scope indicators */}
-                <div className="pt-6 border-t border-surface-border/80 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-                  <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-soft-sm">
-                    <div className="font-bold text-black text-sm">HACCP & GMP</div>
-                    <div className="text-gray-600 font-medium">Technical Consultancy</div>
-                  </div>
-                  <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-soft-sm">
-                    <div className="font-bold text-[#1b5e20] text-sm">EOSH UK</div>
-                    <div className="text-gray-600 font-medium">Accredited Partner Scope</div>
-                  </div>
-                  <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-soft-sm col-span-2 sm:col-span-1">
-                    <div className="font-bold text-[#004B87] text-sm">Academia-Industry</div>
-                    <div className="text-gray-600 font-medium">University Bridge MoUs</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Hero Visual Showcase */}
-              <div className="lg:col-span-5">
-                <div className="relative mx-auto max-w-md lg:max-w-none">
-                  {/* Visual Container - Clean Solid Navy #004B87 */}
-                  <div className="relative rounded-3xl bg-[#004B87] p-6 sm:p-7 text-white shadow-soft-xl overflow-hidden border border-[#003866]">
-                    <div className="space-y-5 relative">
-                      <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                        <div className="flex items-center gap-2">
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#4CAF50] animate-ping" />
-                          <span className="text-xs uppercase font-mono tracking-wider text-[#81C784]">
-                            Scientific Assurance
-                          </span>
-                        </div>
-                        <span className="text-[11px] font-bold px-2.5 py-1 rounded bg-[#4CAF50]/30 text-[#81C784] border border-[#4CAF50]/40">
-                          Accredited Scope
-                        </span>
-                      </div>
-
-                      <div className="space-y-2">
-                        <div className="text-xs font-bold uppercase tracking-wider text-[#81C784]">
-                          Compliance Matrix
-                        </div>
-                        <h2 className="text-xl sm:text-2xl font-heading font-black text-white leading-snug">
-                          Evidence-Based Food Protection Systems
-                        </h2>
-                        <p className="text-xs text-slate-300 leading-relaxed">
-                          From raw ingredient receiving and thermal processing parameters to hygienic plant zoning and microbial swabs.
-                        </p>
-                      </div>
-
-                      {/* Interactive cards within hero */}
-                      <div className="space-y-2.5 pt-1">
-                        <div className="p-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-between">
-                          <div className="flex items-center gap-2.5">
-                            <ShieldCheck className="w-4 h-4 text-[#81C784] shrink-0" />
-                            <span className="text-xs font-semibold text-slate-100">HACCP Hazard Validation</span>
-                          </div>
-                          <span className="text-[10px] text-emerald-300 font-mono font-bold">Verified</span>
-                        </div>
-
-                        <div className="p-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-between">
-                          <div className="flex items-center gap-2.5">
-                            <Building className="w-4 h-4 text-[#81C784] shrink-0" />
-                            <span className="text-xs font-semibold text-slate-100">Sanitary Zoning & Plant Design</span>
-                          </div>
-                          <span className="text-[10px] text-emerald-300 font-mono font-bold">Standard</span>
-                        </div>
-
-                        <div className="p-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-between">
-                          <div className="flex items-center gap-2.5">
-                            <GraduationCap className="w-4 h-4 text-[#81C784] shrink-0" />
-                            <span className="text-xs font-semibold text-slate-100">EOSH UK Hygiene Qualifications</span>
-                          </div>
-                          <span className="text-[10px] text-emerald-300 font-mono font-bold">Accredited</span>
-                        </div>
-                      </div>
-
-                      {/* Callout */}
-                      <div className="pt-2 text-center">
-                        <Link
-                          href="/contact"
-                          className="inline-flex items-center gap-2 text-xs font-bold text-[#81C784] hover:text-white transition-colors"
-                        >
-                          <span>Connect with Technical Advisory Desk</span>
-                          <ArrowRight className="w-3.5 h-3.5 text-[#4CAF50]" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Supporting Trust Badge */}
-                  <div className="mt-4 p-4 rounded-2xl bg-white border border-surface-border shadow-soft-md flex items-center gap-4">
-                    <div className="p-2.5 rounded-xl bg-[#e8f5e9] text-[#2e7d32]">
-                      <BadgeCheck className="w-5 h-5 text-[#4CAF50]" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-[#004B87]">
-                        Zero Unverified Claims Guarantee
-                      </div>
-                      <div className="text-[11px] text-text-secondary">
-                        Accreditations and certifications are presented strictly within verified scopes.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </section>
+        {/* HERO SLIDER WITH FOOD AGENCIES, CERTIFICATES & FOOD SAFETY VISUAL SHOWCASE */}
+        <HeroSlider />
 
         {/* SECTION 1.5: IMPACT NUMBERS / DATA STATS BAR */}
         <section className="bg-white py-10 border-b border-surface-border">
