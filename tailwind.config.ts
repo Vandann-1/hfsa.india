@@ -10,7 +10,7 @@ const config: Config = {
     extend: {
       colors: {
         navy: {
-          950: "#00182e", // Ultra Deep Navy
+          950: "#0b26be", // Ultra Deep Navy
           900: "#002b4e", // Deep Navy
           850: "#003a68",
           800: "#004B87", // User Requested Primary Navy
@@ -62,11 +62,11 @@ const config: Config = {
           primary: "#1A2530",   // Deep Charcoal
           secondary: "#546575", // Balanced Muted Text
           muted: "#7E90A0",
-          onDark: "#F8FAF8",
+          onDark: "#FFFFFF",
         },
         gold: {
           DEFAULT: "#C59B27",
-          subtle: "#FAF5E8",
+          subtle: "#ffffff",
         }
       },
       fontFamily: {
