@@ -68,23 +68,23 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
 
       <main className="flex-1 bg-surface-offwhite">
         {/* Article Header: Proper Clean White with All Black Text */}
-        <section className="bg-white py-14 sm:py-16 border-b border-slate-200">
+        <section className="bg-[#FDFCF8] py-14 sm:py-16 border-b border-surface-border">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <Link
               href="/resources"
-              className="inline-flex items-center gap-1.5 text-xs text-[#004B87] hover:underline font-bold"
+              className="inline-flex items-center gap-1.5 text-xs text-[#161616] hover:underline font-bold"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Knowledge Hub & Resources</span>
             </Link>
 
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#e8f5e9] text-[#1b5e20] border border-[#c8e6c9] flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#4CAF50]" />
+              <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FDFCF8] text-[#161616] border border-[#E6E2D8] flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#004B87]" />
                 {article.category_display || article.category.replace('_', ' ')}
               </span>
               <div className="flex items-center gap-1 text-xs text-gray-600 font-medium">
-                <Clock className="w-3.5 h-3.5 text-[#4CAF50]" />
+                <Clock className="w-3.5 h-3.5 text-[#004B87]" />
                 <span>{article.read_time}</span>
               </div>
             </div>
@@ -105,7 +105,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
               </div>
               <span className="text-slate-300 hidden sm:inline">•</span>
               <div className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#4CAF50]" />
+                <Calendar className="w-3.5 h-3.5 text-[#004B87]" />
                 <span>Published on {formattedDate}</span>
               </div>
             </div>
@@ -136,7 +136,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
               )}
 
               {/* Excerpt callout */}
-              <div className="p-6 rounded-2xl bg-[#e8f5e9]/70 border-l-4 border-[#4CAF50] text-sm sm:text-base font-medium text-[#002747] leading-relaxed italic">
+              <div className="p-6 rounded-2xl bg-[#FDFCF8]/70 border-l-4 border-[#004B87] text-sm sm:text-base font-medium text-[#002747] leading-relaxed italic">
                 &ldquo;{article.excerpt}&rdquo;
               </div>
 
@@ -152,7 +152,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
                   }
                   if (paragraph.startsWith('#### ')) {
                     return (
-                      <h4 key={idx} className="text-lg font-heading font-bold text-[#2e7d32] pt-2">
+                      <h4 key={idx} className="text-lg font-heading font-bold text-[#161616] pt-2">
                         {paragraph.replace('#### ', '')}
                       </h4>
                     );
@@ -180,7 +180,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
                             </thead>
                             <tbody className="divide-y divide-slate-100 bg-white">
                               {bodyRows.map((row, rIdx) => (
-                                <tr key={rIdx} className={rIdx % 2 === 0 ? "bg-white" : "bg-[#f8faf8]"}>
+                                <tr key={rIdx} className={rIdx % 2 === 0 ? "bg-white" : "bg-[#FDFCF8]"}>
                                   {row.map((cell, cIdx) => (
                                     <td key={cIdx} className="p-3 sm:p-4 text-text-primary align-top font-medium">
                                       {cell.replace(/\*\*/g, '')}
@@ -217,8 +217,8 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
               {/* Author Attribution Card */}
               <div className="pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#e8f5e9] text-[#2e7d32] flex items-center justify-center font-bold">
-                    <ShieldCheck className="w-6 h-6 text-[#4CAF50]" />
+                  <div className="w-12 h-12 rounded-2xl bg-[#FDFCF8] text-[#161616] flex items-center justify-center font-bold">
+                    <ShieldCheck className="w-6 h-6 text-[#004B87]" />
                   </div>
                   <div>
                     <div className="text-sm font-bold text-navy-900">{article.author_name}</div>
@@ -229,10 +229,10 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
 
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#004B87] hover:text-[#4CAF50] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#161616] hover:text-[#004B87] transition-colors"
                 >
                   <span>Submit Technical Question to Desk</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#4CAF50]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#004B87]" />
                 </Link>
               </div>
             </div>

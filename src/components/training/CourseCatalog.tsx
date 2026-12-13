@@ -87,7 +87,7 @@ export default function CourseCatalog({ initialCourses }: CourseCatalogProps) {
               className={`text-xs font-bold px-4 py-2 rounded-xl transition-all ${
                 selectedCategory === cat.id
                   ? "bg-[#004B87] text-white shadow-soft-sm"
-                  : "bg-surface-offwhite text-text-secondary hover:bg-[#e8f5e9] hover:text-[#2e7d32]"
+                  : "bg-surface-offwhite text-text-secondary hover:bg-[#FDFCF8] hover:text-white"
               }`}
             >
               {cat.label}
@@ -130,11 +130,11 @@ export default function CourseCatalog({ initialCourses }: CourseCatalogProps) {
               onClick={() => setEoshOnly(!eoshOnly)}
               className={`w-full py-2 px-3 rounded-xl border flex items-center justify-center gap-2 font-bold transition-all ${
                 eoshOnly
-                  ? "bg-[#2e7d32] text-white border-[#2e7d32] shadow-soft-sm"
-                  : "bg-surface-offwhite text-text-secondary border-surface-border hover:bg-[#e8f5e9]"
+                  ? "bg-[#004B87] text-white border-[#004B87] shadow-soft-sm"
+                  : "bg-surface-offwhite text-text-secondary border-surface-border hover:bg-[#FDFCF8]"
               }`}
             >
-              <Award className="w-3.5 h-3.5 text-[#81C784]" />
+              <Award className="w-3.5 h-3.5 text-[#004B87]" />
               <span>EOSH UK Accredited Only</span>
               {eoshOnly && <Check className="w-3.5 h-3.5 text-white" />}
             </button>

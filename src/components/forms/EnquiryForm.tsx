@@ -74,8 +74,8 @@ export default function EnquiryForm({
       } else {
         setErrorMessage(response.message || "An error occurred while submitting.");
       }
-    } catch (err: any) {
-      setErrorMessage(err.message || "Unable to submit enquiry at this time.");
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : "Unable to submit enquiry at this time.");
     } finally {
       setLoading(false);
     }
@@ -132,7 +132,7 @@ export default function EnquiryForm({
           </button>
 
           <a
-            href={`https://wa.me/919876543210?text=${whatsappMessage}`}
+            href={`https://wa.me/919791082789?text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-[#25D366] text-white text-xs font-semibold py-2.5 px-4 rounded-xl hover:bg-[#20bd5a] transition-colors shadow-soft-sm"
@@ -149,7 +149,7 @@ export default function EnquiryForm({
   return (
     <div className={`bg-white rounded-3xl border border-surface-border shadow-soft-lg p-6 sm:p-8 ${className}`}>
       <div className="mb-6 space-y-1">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#004B87] font-heading">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#161616] font-heading">
           {sourceContext ? `Inquiry for ${sourceContext}` : "Technical Consultation & Advisory Desk"}
         </span>
         <h3 className="text-xl sm:text-2xl font-heading font-black text-black">
@@ -258,9 +258,9 @@ export default function EnquiryForm({
             <label className="block text-xs font-bold text-black mb-1.5">
               Enquiry Nature <span className="text-red-500">*</span>
             </label>
-            <select
+              <select
               value={formData.enquiry_type}
-              onChange={(e) => setFormData({ ...formData, enquiry_type: e.target.value as any })}
+              onChange={(e) => setFormData({ ...formData, enquiry_type: e.target.value as EnquiryInput["enquiry_type"] })}
               className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-surface-border bg-surface-offwhite focus:bg-white focus:outline-none focus:ring-2 focus:ring-corporate/30 focus:border-corporate transition-all"
             >
               <option value="consultancy">Food Safety Consultancy (HACCP/GMP)</option>
@@ -323,26 +323,26 @@ export default function EnquiryForm({
           <button
             type="submit"
             disabled={loading}
-            className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-[#4CAF50] hover:bg-[#388e3c] text-white font-bold py-3.5 px-6 rounded-xl shadow-soft-md hover:shadow-soft-lg transition-all disabled:opacity-50 text-sm"
+            className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-[#004B87] hover:bg-[#2E7D32] text-white font-bold py-3.5 px-6 rounded-xl shadow-soft-md hover:shadow-soft-lg transition-all disabled:opacity-50 text-sm"
           >
             {loading ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-white" />
+                <Loader2 className="w-4 h-4 animate-spin" />
                 <span>Submitting to Advisory Desk...</span>
               </>
             ) : (
               <>
-                <Send className="w-4 h-4 text-white" />
+                <Send className="w-4 h-4" />
                 <span>Submit Consultation Request</span>
               </>
             )}
           </button>
 
           <a
-            href={`https://wa.me/919876543210?text=${whatsappMessage}`}
+            href={`https://wa.me/919791082789?text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border-2 border-[#25D366] text-[#1b5e20] text-xs font-bold py-3.5 px-5 rounded-xl hover:bg-[#e8f5e9] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border-2 border-[#25D366] text-[#161616] text-xs font-bold py-3.5 px-5 rounded-xl hover:bg-[#FDFCF8] transition-colors"
           >
             <MessageSquare className="w-4 h-4 text-[#25D366]" />
             <span>Direct WhatsApp</span>

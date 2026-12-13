@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CTASection from "@/components/ui/CTASection";
 import EnquiryForm from "@/components/forms/EnquiryForm";
+import type { EnquiryInput } from "@/lib/api";
 import {
   Mail,
   Phone,
@@ -29,8 +30,24 @@ interface ContactPageProps {
   };
 }
 
+const ALLOWED_ENQUIRY_TYPES: ReadonlyArray<EnquiryInput["enquiry_type"]> = [
+  "consultancy",
+  "audit",
+  "quality_assurance",
+  "technical_consultancy",
+  "training",
+  "student_training",
+  "professional_training",
+  "collaboration",
+  "general",
+];
+
 export default function ContactPage({ searchParams }: ContactPageProps) {
-  const enquiryType = (searchParams?.type as any) || "consultancy";
+  const rawType = searchParams?.type;
+  const enquiryType: EnquiryInput["enquiry_type"] =
+    rawType && ALLOWED_ENQUIRY_TYPES.includes(rawType as EnquiryInput["enquiry_type"])
+      ? (rawType as EnquiryInput["enquiry_type"])
+      : "consultancy";
   const courseName = searchParams?.course || "";
 
   return (
@@ -39,14 +56,14 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
 
       <main className="flex-1 bg-surface-offwhite">
         {/* CUSTOM HERO BANNER: Clean White Background with Crisp Black Text & Food Safety Specialist */}
-        <section className="relative overflow-hidden bg-white text-black border-b border-slate-200">
+        <section className="relative overflow-hidden bg-[#FDFCF8] text-black border-b border-surface-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               
               {/* Left Column: Heading, Subheading & Trust Highlights - All Solid Black Text */}
               <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-300 text-xs font-black text-black w-fit">
-                  <Headphones className="w-3.5 h-3.5 text-[#004B87]" />
+                  <Headphones className="w-3.5 h-3.5 text-[#161616]" />
                   <span>Direct Advisory & Client Desk</span>
                 </div>
 
@@ -66,11 +83,11 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                 {/* Quick Trust Badges with Crisp Black Text */}
                 <div className="pt-2 flex flex-wrap items-center gap-5 text-xs sm:text-sm font-bold text-black">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#4CAF50]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#004B87]" />
                     <span>Average Response: &lt; 2 Hours</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#4CAF50]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#004B87]" />
                     <span>Zero Obligation Scoping Call</span>
                   </div>
                 </div>
@@ -93,7 +110,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
 
                   {/* Floating Live Desk Badge */}
                   <div className="absolute bottom-5 right-5 z-20 bg-white/95 backdrop-blur-md text-black px-4 py-2.5 rounded-2xl shadow-lg border border-slate-200 flex items-center gap-3 max-w-xs">
-                    <span className="w-3 h-3 rounded-full bg-[#4CAF50] ring-4 ring-[#4CAF50]/20 animate-pulse shrink-0" />
+                    <span className="w-3 h-3 rounded-full bg-[#004B87] ring-4 ring-[#004B87]/20 animate-pulse shrink-0" />
                     <div className="text-xs leading-tight">
                       <div className="font-black text-black">Technical Advisory Online</div>
                       <div className="text-slate-600 text-[11px] font-medium">Lead Auditors & QA Specialists Available</div>
@@ -128,7 +145,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
               {/* Left Column: Contact Cards & Info */}
               <div className="lg:col-span-5 space-y-6">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#004B87] font-heading">
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#161616] font-heading">
                     Direct Technical Desk
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-heading font-black text-black mt-1">
@@ -143,20 +160,20 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                 <div className="space-y-4">
                   {/* Phone */}
                   <div className="p-6 rounded-3xl bg-white border border-surface-border shadow-soft-sm flex items-start gap-4 hover:border-[#004B87]/40 transition-colors">
-                    <div className="w-12 h-12 rounded-2xl bg-[#e8f5e9] text-[#2e7d32] flex items-center justify-center shrink-0 shadow-soft-sm">
-                      <Phone className="w-6 h-6 text-[#4CAF50]" />
+                    <div className="w-12 h-12 rounded-2xl bg-[#FDFCF8] text-[#161616] flex items-center justify-center shrink-0 shadow-soft-sm">
+                      <Phone className="w-6 h-6 text-[#004B87]" />
                     </div>
                     <div className="space-y-1 flex-1">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-text-muted uppercase tracking-wider">
                           Direct Consultation Hotline
                         </span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#e8f5e9] text-[#2e7d32]">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#FDFCF8] text-[#161616]">
                           Direct Dial
                         </span>
                       </div>
-                      <a href="tel:+919876543210" className="text-base font-bold text-[#004B87] hover:text-[#4CAF50] transition-colors block">
-                        +91 98765 43210
+                      <a href="tel:+919791082789" className="text-base font-bold text-[#161616] hover:text-[#004B87] transition-colors block">
+                        +91 97910 82789
                       </a>
                       <p className="text-xs text-text-secondary">
                         Direct connection to our client scoping and consulting desk.
@@ -166,24 +183,24 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
 
                   {/* Email */}
                   <div className="p-6 rounded-3xl bg-white border border-surface-border shadow-soft-sm flex items-start gap-4 hover:border-[#004B87]/40 transition-colors">
-                    <div className="w-12 h-12 rounded-2xl bg-[#e8f5e9] text-[#2e7d32] flex items-center justify-center shrink-0 shadow-soft-sm">
-                      <Mail className="w-6 h-6 text-[#4CAF50]" />
+                    <div className="w-12 h-12 rounded-2xl bg-[#FDFCF8] text-[#161616] flex items-center justify-center shrink-0 shadow-soft-sm">
+                      <Mail className="w-6 h-6 text-[#004B87]" />
                     </div>
                     <div className="space-y-1 flex-1">
                       <div className="text-xs font-bold text-text-muted uppercase tracking-wider">
                         Official Correspondence
                       </div>
-                      <a href="mailto:contact@haridrafoodsafety.com" className="text-sm sm:text-base font-bold text-[#004B87] hover:text-[#4CAF50] transition-colors block">
+                      <a href="mailto:contact@haridrafoodsafety.com" className="text-sm sm:text-base font-bold text-[#161616] hover:text-[#004B87] transition-colors block">
                         contact@haridrafoodsafety.com
                       </a>
-                      <a href="mailto:training@haridrafoodsafety.com" className="text-xs text-[#2e7d32] font-semibold hover:underline block">
+                      <a href="mailto:training@haridrafoodsafety.com" className="text-xs text-[#161616] font-semibold hover:underline block">
                         training@haridrafoodsafety.com (Education Desk)
                       </a>
                     </div>
                   </div>
 
                   {/* WhatsApp */}
-                  <div className="p-6 rounded-3xl bg-white border border-surface-border shadow-soft-sm flex items-start gap-4 hover:border-[#4CAF50]/40 transition-colors">
+                  <div className="p-6 rounded-3xl bg-white border border-surface-border shadow-soft-sm flex items-start gap-4 hover:border-[#004B87]/40 transition-colors">
                     <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 shadow-soft-sm">
                       <MessageSquare className="w-6 h-6 text-[#25D366]" />
                     </div>
@@ -197,12 +214,12 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                         </span>
                       </div>
                       <a
-                        href="https://wa.me/919876543210"
+                        href="https://wa.me/919791082789"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-base font-bold text-emerald-700 hover:underline inline-flex items-center gap-1.5"
                       >
-                        <span>+91 98765 43210</span>
+                        <span>+91 97910 82789</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                       <p className="text-xs text-text-secondary">
@@ -214,7 +231,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                   {/* Office Address */}
                   <div className="p-6 rounded-3xl bg-white border border-surface-border shadow-soft-sm flex items-start gap-4 hover:border-[#004B87]/40 transition-colors">
                     <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 shadow-soft-sm">
-                      <MapPin className="w-6 h-6 text-[#004B87]" />
+                      <MapPin className="w-6 h-6 text-[#161616]" />
                     </div>
                     <div className="space-y-1 flex-1">
                       <div className="text-xs font-bold text-text-muted uppercase tracking-wider">
@@ -228,8 +245,8 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                   </div>
 
                   {/* Hours */}
-                  <div className="p-4 rounded-2xl bg-[#e8f5e9]/70 border border-fresh-200 text-xs text-slate-800 font-medium flex items-center gap-3">
-                    <Clock className="w-4 h-4 text-[#2e7d32] shrink-0" />
+                  <div className="p-4 rounded-2xl bg-[#FDFCF8]/70 border border-fresh-200 text-xs text-slate-800 font-medium flex items-center gap-3">
+                    <Clock className="w-4 h-4 text-[#161616] shrink-0" />
                     <span><strong className="text-black font-bold">Operating Hours:</strong> Monday to Saturday, 09:30 AM – 06:30 PM IST</span>
                   </div>
                 </div>

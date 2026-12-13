@@ -55,12 +55,12 @@ export default async function ResourcesPage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Header: Proper Clean White with All Black Text */}
-        <section className="bg-white py-14 sm:py-18 border-b border-slate-200">
+        {/* Header: Warm Ivory #FDFCF8 with All Black Text */}
+        <section className="bg-[#FDFCF8] py-14 sm:py-18 border-b border-surface-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f8fafc] border border-slate-300 text-xs font-bold text-black shadow-sm">
-                <BookOpen className="w-4 h-4 text-[#4CAF50]" />
+                <BookOpen className="w-4 h-4 text-[#004B87]" />
                 <span>Knowledge & Research Desk</span>
               </div>
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight text-black">
@@ -74,11 +74,11 @@ export default async function ResourcesPage() {
         </section>
 
         {/* Featured Editorial Banner */}
-        <section className="bg-white py-10 border-b border-surface-border">
+        <section className="bg-[#FDFCF8] py-10 border-b border-surface-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#e8f5e9] to-white border border-[#c8e6c9] flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#FDFCF8] to-white border border-[#E6E2D8] flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#4CAF50] text-white">
+                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#004B87] text-white">
                   Featured Comparative Guide
                 </span>
                 <h2 className="text-xl sm:text-2xl font-heading font-black text-black">
@@ -90,10 +90,10 @@ export default async function ResourcesPage() {
               </div>
               <Link
                 href="/resources/food-safety-vs-food-quality-standards-compliance-framework"
-                className="inline-flex items-center gap-2 bg-[#004B87] hover:bg-[#003866] text-white text-xs font-bold px-6 py-3 rounded-xl transition-all shadow-soft-sm shrink-0"
+                className="inline-flex items-center gap-2 bg-[#004B87] hover:bg-[#2E7D32] text-white text-xs font-bold px-6 py-3 rounded-xl transition-all shadow-soft-sm shrink-0 group"
               >
                 <span>Read Full Analysis</span>
-                <ArrowRight className="w-4 h-4 text-[#81C784]" />
+                <ArrowRight className="w-4 h-4 text-[#004B87] group-hover:text-white" />
               </Link>
             </div>
           </div>
@@ -107,10 +107,10 @@ export default async function ResourcesPage() {
         </section>
 
         {/* SECTION: AUDIT TOOLS & SOP CHECKLISTS (#tools) */}
-        <section id="tools" className="py-16 sm:py-20 bg-white border-b border-surface-border scroll-mt-20">
+        <section id="tools" className="py-16 sm:py-20 bg-[#FDFCF8] border-b border-surface-border scroll-mt-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-12 space-y-2">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#2e7d32] font-heading">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#161616] font-heading">
                 Operational Reference Tools
               </span>
               <h2 className="text-2xl sm:text-4xl font-heading font-black text-black">
@@ -125,11 +125,11 @@ export default async function ResourcesPage() {
               {auditTools.map((tool, tIdx) => (
                 <div
                   key={tIdx}
-                  className="p-6 rounded-3xl bg-[#f8faf8] border border-surface-border hover:border-[#4CAF50]/60 transition-all hover:shadow-soft-md flex flex-col justify-between"
+                  className="p-6 rounded-3xl bg-[#FDFCF8] border border-surface-border hover:border-[#004B87]/60 transition-all hover:shadow-soft-md flex flex-col justify-between"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#e8f5e9] text-[#2e7d32]">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FDFCF8] text-[#161616]">
                         {tool.category}
                       </span>
                       <span className="text-[11px] font-mono font-medium text-text-muted">
@@ -146,15 +146,15 @@ export default async function ResourcesPage() {
 
                   <div className="pt-4 border-t border-slate-200 mt-4 flex items-center justify-between">
                     <span className="text-xs text-text-muted flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#4CAF50]" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#004B87]" />
                       <span>Compliant with FSSAI & Codex guidelines</span>
                     </span>
                     <Link
                       href="/contact?type=tools"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#004B87] hover:text-[#4CAF50] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#161616] hover:text-[#004B87] transition-colors"
                     >
                       <span>Request Template Access</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#4CAF50]" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#004B87]" />
                     </Link>
                   </div>
                 </div>

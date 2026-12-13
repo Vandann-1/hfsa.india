@@ -64,7 +64,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={geistSans.variable}>
-      <body className="min-h-screen flex flex-col font-sans bg-surface-offwhite text-text-primary antialiased selection:bg-corporate/20 selection:text-navy-900">
+      <body className="min-h-screen flex flex-col font-sans bg-[#FDFCF8] text-text-primary antialiased selection:bg-[#004B87]/20 selection:text-[#002B4E]">
         {children}
       </body>
     </html>

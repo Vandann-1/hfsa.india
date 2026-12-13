@@ -19,7 +19,8 @@ export async function PATCH(
     }
 
     return NextResponse.json({ success: true, data: updated });
-  } catch (err: any) {
-    return NextResponse.json({ success: false, message: err.message }, { status: 500 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Unexpected server error';
+    return NextResponse.json({ success: false, message }, { status: 500 });
   }
 }

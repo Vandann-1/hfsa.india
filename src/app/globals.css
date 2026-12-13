@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -10,33 +10,41 @@
   --forest-green: #2E7D32;
   --fresh-green: #4CAF50;
   --fresh-light: #81C784;
-  --off-white: #F8FAF8;
-  --light-surface: #EEF4EF;
-  --charcoal: #1A2530;
-  --muted-text: #546575;
+  --off-white: #FDFCF8;
+  --light-surface: #F4F1EA;
+  --charcoal: #161616;
+  --muted-text: #4A4A46;
 }
 
-html {
-  scroll-behavior: smooth;
-  color-scheme: light;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+    background-color: #FDFCF8;
+  }
 
-body {
-  color: var(--charcoal);
-  background-color: var(--off-white);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  body {
+    color: #161616;
+    background-color: #FDFCF8;
+    font-family: 'Inter', var(--font-geist-sans), 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-/* Headings: Strict Solid Black (#000000) - Never Grey */
-h1, h2, h3, h4, h5, h6 {
-  color: #000000;
+  /* Headings: Swiss Neo-Grotesk Tight Tracking (BRCGS Style) */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', var(--font-geist-sans), 'Helvetica Neue', Arial, sans-serif;
+    color: #161616;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
 }
 
 /* Glassmorphism and layered styling */
 .glass-nav {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(253, 252, 248, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -101,5 +109,12 @@ h1, h2, h3, h4, h5, h6 {
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

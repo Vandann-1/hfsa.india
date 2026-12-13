@@ -10,68 +10,78 @@ const config: Config = {
     extend: {
       colors: {
         navy: {
-          950: "#0b26be", // Ultra Deep Navy
-          900: "#002b4e", // Deep Navy
-          850: "#003a68",
-          800: "#004B87", // User Requested Primary Navy
-          750: "#00569c",
-          700: "#0064b5",
-          600: "#0b77cf",
-          500: "#1a8ae5",
+          950: "#001F3B",
+          900: "#002B4E",
+          850: "#003866",
+          800: "#004B87",
+          750: "#00569C",
+          700: "#0064B5",
+          600: "#0B77CF",
+          500: "#1A8AE5",
           DEFAULT: "#004B87",
         },
         corporate: {
-          DEFAULT: "#004B87", // Matches Primary Navy
-          dark: "#00335e",
-          light: "#0064b5",
-          subtle: "#eef5fc",
+          DEFAULT: "#004B87",
+          dark: "#00335E",
+          light: "#0064B5",
+          subtle: "#FDFCF8",
         },
         forest: {
-          900: "#1b5e20",
-          800: "#2e7d32",
-          DEFAULT: "#2e7d32",
-          700: "#388e3c",
+          900: "#1B5E20",
+          800: "#2E7D32",
+          DEFAULT: "#2E7D32",
+          700: "#388E3C",
           light: "#4CAF50",
-          subtle: "#e8f5e9",
+          subtle: "#E8F5E9",
         },
         fresh: {
-          DEFAULT: "#4CAF50", // User Requested Primary Green
-          light: "#81C784",   // User Requested Light Accent Green
-          dark: "#388e3c",
-          subtle: "#e8f5e9",
-          50: "#f1f8f3",
-          100: "#e8f5e9",
-          200: "#c8e6c9",
-          300: "#a5d6a7",
+          DEFAULT: "#4CAF50",
+          light: "#81C784",
+          dark: "#2E7D32",
+          subtle: "#E8F5E9",
+          50: "#FDFCF8",
+          100: "#E8F5E9",
+          200: "#C8E6C9",
+          300: "#A5D6A7",
           400: "#81C784",
           500: "#4CAF50",
-          600: "#43a047",
-          700: "#388e3c",
-          800: "#2e7d32",
-          900: "#1b5e20",
+          600: "#43A047",
+          700: "#388E3C",
+          800: "#2E7D32",
+          900: "#1B5E20",
+        },
+        editorial: {
+          ivory: "#FDFCF8",
+          stone: "#F4F1EA",
+          blue: "#004B87",
+          green: "#2E7D32",
+          ink: "#161616",
+          muted: "#4A4A46",
+          border: "#E6E2D8",
         },
         surface: {
-          white: "#FFFFFF",
-          offwhite: "#F8FAF8", // Clean Off White with slight fresh tint
-          light: "#EEF4EF",    // Subtle light green-gray surface
-          border: "#D8E6DB",
+          white: "#FDFCF8",
+          offwhite: "#FDFCF8",
+          light: "#F4F1EA",
+          border: "#E6E2D8",
           card: "#FFFFFF",
           elevated: "#FFFFFF",
         },
         text: {
-          primary: "#1A2530",   // Deep Charcoal
-          secondary: "#546575", // Balanced Muted Text
-          muted: "#7E90A0",
-          onDark: "#FFFFFF",
+          primary: "#161616",
+          secondary: "#4A4A46",
+          muted: "#6E6D68",
+          onDark: "#FDFCF8",
         },
         gold: {
-          DEFAULT: "#C59B27",
-          subtle: "#ffffff",
+          DEFAULT: "#2E7D32",
+          subtle: "#FDFCF8",
         }
       },
       fontFamily: {
-        sans: ["'Inter'", "var(--font-geist-sans)", "system-ui", "-apple-system", "sans-serif"],
-        heading: ["'Plus Jakarta Sans'", "'Manrope'", "var(--font-geist-sans)", "sans-serif"],
+        sans: ["'Inter'", "var(--font-geist-sans)", "'Helvetica Neue'", "Arial", "sans-serif"],
+        heading: ["'Inter'", "var(--font-geist-sans)", "'Helvetica Neue'", "Arial", "sans-serif"],
+        display: ["'Inter'", "var(--font-geist-sans)", "'Helvetica Neue'", "Arial", "sans-serif"],
       },
       boxShadow: {
         'soft-sm': '0 2px 8px -2px rgba(0, 75, 135, 0.06), 0 1px 4px -1px rgba(76, 175, 80, 0.04)',

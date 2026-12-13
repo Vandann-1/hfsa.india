@@ -61,12 +61,12 @@ export default function CollaborationsPage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Header: Proper Clean White with All Black Text */}
-        <section className="bg-white py-14 sm:py-18 border-b border-slate-200">
+        {/* Header: Warm Ivory #FDFCF8 with All Black Text */}
+        <section className="bg-[#FDFCF8] py-14 sm:py-18 border-b border-surface-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f8fafc] border border-slate-300 text-xs font-bold text-black shadow-sm">
-                <Users className="w-4 h-4 text-[#4CAF50]" />
+                <Users className="w-4 h-4 text-[#004B87]" />
                 <span>Industry-Academia Synergy</span>
               </div>
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight text-black">
@@ -83,7 +83,7 @@ export default function CollaborationsPage() {
         <section className="py-20 bg-surface-offwhite border-b border-surface-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#2e7d32] font-heading">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#161616] font-heading">
                 Our Collaborative Model
               </span>
               <h2 className="text-2xl sm:text-4xl font-heading font-black text-black">
@@ -113,7 +113,7 @@ export default function CollaborationsPage() {
                   </div>
 
                   <div className="pt-4 border-t border-slate-100">
-                    <span className="text-[11px] font-bold text-[#2e7d32] uppercase tracking-wider">
+                    <span className="text-[11px] font-bold text-[#161616] uppercase tracking-wider">
                       Initiative 0{idx + 1}
                     </span>
                   </div>
@@ -124,13 +124,13 @@ export default function CollaborationsPage() {
         </section>
 
         {/* Partnership Transparency & Application Form */}
-        <section className="py-20 bg-white border-b border-surface-border">
+        <section className="py-20 bg-[#FDFCF8] border-b border-surface-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               
               {/* Left Column: Guidelines & Framework */}
               <div className="lg:col-span-6 space-y-6">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#004B87] font-heading">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#161616] font-heading">
                   Partnership Guidelines
                 </span>
                 <h2 className="text-2xl sm:text-4xl font-heading font-black text-black">

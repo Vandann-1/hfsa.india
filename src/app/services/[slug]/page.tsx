@@ -5,7 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CTASection from "@/components/ui/CTASection";
 import EnquiryForm from "@/components/forms/EnquiryForm";
-import { api } from "@/lib/api";
+import { api, EnquiryInput } from "@/lib/api";
 import {
   ShieldCheck,
   ClipboardCheck,
@@ -68,11 +68,11 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
 
       <main className="flex-1">
         {/* Service Hero - Clean White with Solid Black Text */}
-        <section className="bg-white text-black py-14 sm:py-20 border-b border-slate-200 relative overflow-hidden">
+        <section className="bg-[#FDFCF8] text-black py-14 sm:py-20 border-b border-surface-border relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-300 text-xs font-bold text-black">
-                <IconComponent className="w-4 h-4 text-[#004B87]" />
+                <IconComponent className="w-4 h-4 text-[#161616]" />
                 <span>Service 0{service.order} • {service.category.replace('_', ' ').toUpperCase()}</span>
               </div>
 
@@ -86,15 +86,15 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
 
               <div className="pt-2 flex flex-wrap gap-4 text-xs font-bold text-black">
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#4CAF50]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#004B87]" />
                   <span>Customized Technical Protocol</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#4CAF50]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#004B87]" />
                   <span>Confidential Advisory</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#4CAF50]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#004B87]" />
                   <span>Audit-Verified Methodology</span>
                 </div>
               </div>
@@ -288,7 +288,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
               <div className="lg:col-span-5">
                 <div className="sticky top-28 space-y-6">
                   <EnquiryForm
-                    defaultType={service.category as any}
+                    defaultType={service.category as EnquiryInput["enquiry_type"]}
                     defaultSubject={`Consultation Request: ${service.title}`}
                     sourceContext={service.title}
                   />
@@ -303,10 +303,10 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                     </p>
                     <div className="pt-1">
                       <a
-                        href="tel:+919876543210"
+                        href="tel:+919791082789"
                         className="font-bold text-white hover:text-fresh underline"
                       >
-                        Call Direct Desk: +91 98765 43210
+                        Call Direct Desk: +91 97910 82789
                       </a>
                     </div>
                   </div>

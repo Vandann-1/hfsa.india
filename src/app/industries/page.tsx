@@ -45,12 +45,12 @@ export default async function IndustriesPage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Header: Proper Clean White with All Black Text */}
-        <section className="bg-white py-14 sm:py-18 border-b border-slate-200">
+        {/* Header: Warm Ivory #FDFCF8 with All Black Text */}
+        <section className="bg-[#FDFCF8] py-14 sm:py-18 border-b border-surface-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f8fafc] border border-slate-300 text-xs font-bold text-black shadow-sm">
-                <Factory className="w-4 h-4 text-[#4CAF50]" />
+                <Factory className="w-4 h-4 text-[#004B87]" />
                 <span>Sector-Specific Advisory</span>
               </div>
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight text-black">

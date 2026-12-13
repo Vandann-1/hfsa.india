@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import {
   DashboardMetrics,
+  EnquiryInput,
   EnquiryItem,
   CourseItem,
   ArticleItem,
@@ -98,7 +99,7 @@ export default function AdminPortalView({
     email: "",
     phone: "",
     organization: "",
-    enquiry_type: "consultancy" as const,
+    enquiry_type: "consultancy" as EnquiryInput["enquiry_type"],
     subject: "",
     message: ""
   });
@@ -197,7 +198,7 @@ export default function AdminPortalView({
     }
   };
 
-  const handleStatusChange = async (newStatus: any) => {
+  const handleStatusChange = async (newStatus: EnquiryItem["status"]) => {
     if (!selectedEnquiry) return;
     setUpdatingStatus(true);
     try {
@@ -322,7 +323,7 @@ export default function AdminPortalView({
       id: Date.now(),
       title: newArticleForm.title,
       slug,
-      category: newArticleForm.category as any,
+      category: newArticleForm.category,
       category_display: newArticleForm.category.replace('_', ' ').toUpperCase(),
       author_name: newArticleForm.author_name,
       author_title: "Technical Advisory Specialist",
@@ -1583,7 +1584,7 @@ export default function AdminPortalView({
                   <label className="block font-bold text-black mb-1">Enquiry Category</label>
                   <select
                     value={newEnquiryForm.enquiry_type}
-                    onChange={(e) => setNewEnquiryForm({ ...newEnquiryForm, enquiry_type: e.target.value as any })}
+                    onChange={(e) => setNewEnquiryForm({ ...newEnquiryForm, enquiry_type: e.target.value as EnquiryInput["enquiry_type"] })}
                     className="w-full p-2.5 rounded-xl border border-slate-300 font-bold"
                   >
                     <option value="consultancy">Consultancy (HACCP/GMP)</option>

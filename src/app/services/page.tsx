@@ -29,11 +29,11 @@ export default async function ServicesPage() {
 
       <main className="flex-1">
         {/* Header Banner: Proper Clean White with All Black Text */}
-        <section className="bg-white py-14 sm:py-18 border-b border-slate-200">
+        <section className="bg-[#FDFCF8] py-14 sm:py-18 border-b border-surface-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f8fafc] border border-slate-300 text-xs font-bold text-black shadow-sm">
-                <ShieldCheck className="w-4 h-4 text-[#4CAF50]" />
+                <ShieldCheck className="w-4 h-4 text-[#004B87]" />
                 <span>Enterprise Technical Advisory Solutions</span>
               </div>
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight text-black">
@@ -50,7 +50,7 @@ export default async function ServicesPage() {
         <section className="py-20 bg-surface-offwhite border-b border-surface-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-12 max-w-2xl space-y-2">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#2e7d32] font-heading">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#161616] font-heading">
                 Specialized Practice Areas
               </span>
               <h2 className="text-2xl sm:text-4xl font-heading font-black text-black">
@@ -67,10 +67,10 @@ export default async function ServicesPage() {
         </section>
 
         {/* Advisory Matrix & Transparency Notice */}
-        <section className="py-20 bg-white border-b border-surface-border">
+        <section className="py-20 bg-[#FDFCF8] border-b border-surface-border">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="text-center space-y-3">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#004B87] font-heading">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#161616] font-heading">
                 Scope & Transparency
               </span>
               <h2 className="text-2xl sm:text-3xl font-heading font-black text-black">

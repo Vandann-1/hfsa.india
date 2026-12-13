@@ -53,7 +53,7 @@ export default function ResourceCatalog({ initialArticles }: ResourceCatalogProp
 
         <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
           <span className="text-xs font-semibold text-text-muted mr-2 flex items-center gap-1">
-            <Filter className="w-3.5 h-3.5 text-[#4CAF50]" /> Category:
+            <Filter className="w-3.5 h-3.5 text-[#004B87]" /> Category:
           </span>
           {categories.map((cat) => (
             <button
@@ -62,7 +62,7 @@ export default function ResourceCatalog({ initialArticles }: ResourceCatalogProp
               className={`text-xs font-bold px-4 py-2 rounded-xl transition-all ${
                 selectedCategory === cat.id
                   ? "bg-[#004B87] text-white shadow-soft-sm"
-                  : "bg-surface-offwhite text-text-secondary hover:bg-[#e8f5e9] hover:text-[#2e7d32]"
+                  : "bg-surface-offwhite text-text-secondary hover:bg-[#FDFCF8] hover:text-white"
               }`}
             >
               {cat.label}

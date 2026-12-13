@@ -33,7 +33,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({
-  params,
+  params
 }: CourseDetailPageProps): Promise<Metadata> {
   const course = await api.getCourseBySlug(params.slug);
   if (!course) {
@@ -41,7 +41,7 @@ export async function generateMetadata({
   }
   return {
     title: `${course.title} (${course.code}) | Training & Education | Haridra`,
-    description: course.short_description,
+    description: course.short_description
   };
 }
 
@@ -56,7 +56,12 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
 
   const allCourses = await api.getCourses();
   const relatedCourses = allCourses
-    .filter((c) => c.slug !== course.slug && (c.category_name === course.category_name || c.program_type === course.program_type))
+    .filter(
+      (c) =>
+        c.slug !== course.slug &&
+        (c.category_name === course.category_name ||
+          c.program_type === course.program_type)
+    )
     .slice(0, 3);
 
   const isStudentSubject = course.program_type === "student_subject";
@@ -65,94 +70,114 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
     <>
       <Navbar />
 
-      <main className="flex-1 bg-white text-[#253443]">
+      <main className="flex-1 bg-[#FDFCF8] text-[#161616]">
         {/* =========================================================================
-            SECTION 1 — COURSE HEADER BANNER
+            SECTION 1 — EDITORIAL COURSE HEADER
             ========================================================================= */}
-        <section className="bg-gradient-to-b from-[#F2F7FB] via-white to-white py-14 sm:py-20 border-b border-slate-200 relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-            <div className="max-w-4xl space-y-5">
-              {/* Badges Bar: Strict rule - NO course levels displayed */}
+        <section className="bg-[#FDFCF8] border-b border-[#E6E2D8]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <div className="max-w-4xl space-y-6">
+              {/* Breadcrumb */}
+              <nav
+                aria-label="Breadcrumb"
+                className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#4a4a46]"
+              >
+                <Link
+                  href="/training-programs"
+                  className="hover:text-[#004B87] font-semibold"
+                >
+                  Training Programs
+                </Link>
+                <span>/</span>
+                <span className="text-[#004B87] font-semibold">
+                  {course.category_name ||
+                    (isStudentSubject
+                      ? "Academic Track"
+                      : "Professional Award")}
+                </span>
+                <span>/</span>
+                <span className="text-[#161616] font-semibold">{course.code}</span>
+              </nav>
+
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#E5F1FA] text-[#153653] border border-[#347EB7]/30">
-                  {course.code}
-                </span>
-
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#F5F7F9] text-[#253443] border border-slate-200">
-                  {course.category_name || (isStudentSubject ? "Academic Specialization" : "Professional Food Safety Training")}
-                </span>
-
-                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white text-[#153653] border border-slate-300">
-                  {isStudentSubject ? "Academic Subject Module" : "Professional Award Program"}
+                <span
+                  className={`inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider px-3 py-1 border ${
+                    isStudentSubject
+                      ? "bg-[#ffffff] border-[#004B87] text-[#004B87]"
+                      : "bg-[#ffffff] border-[#2E7D32] text-[#2E7D32]"
+                  }`}
+                >
+                  {isStudentSubject ? (
+                    <GraduationCap className="w-3.5 h-3.5" />
+                  ) : (
+                    <Briefcase className="w-3.5 h-3.5" />
+                  )}
+                  <span>
+                    {isStudentSubject
+                      ? "Student Academic Module"
+                      : "Professional Industry Award"}
+                  </span>
                 </span>
 
                 {course.is_eosh_accredited && (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-[#E5F1FA] text-[#153653] border border-[#347EB7]/40">
-                    <Award className="w-3.5 h-3.5 text-[#347EB7]" />
+                  <span className="inline-flex items-center gap-1.5 bg-[#2E7D32] text-white text-[11px] font-mono font-semibold uppercase tracking-wider px-3 py-1">
+                    <ShieldCheck className="w-3.5 h-3.5" />
                     <span>EOSH UK Accredited Scope</span>
                   </span>
                 )}
               </div>
 
-              {/* Title & Short Description */}
-              <h1 className="text-3xl sm:text-5xl font-heading font-black tracking-tight text-black leading-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-normal text-[#161616] leading-[1.08] tracking-[-0.03em]">
                 {course.title}
               </h1>
 
-              <p className="text-base sm:text-lg text-[#253443] leading-relaxed">
+              <p className="text-base sm:text-lg text-[#4a4a46] leading-relaxed max-w-3xl">
                 {course.short_description}
               </p>
 
-              {/* Quick Specs Bar (NO Levels, honest consultative placeholders) */}
-              <div className="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1">
-                  <div className="text-[#687786] text-[10px] uppercase font-bold tracking-wider flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#347EB7]" />
-                    <span>Duration & Schedule</span>
-                  </div>
-                  <div className="font-bold text-black text-xs sm:text-sm">
-                    {course.duration || "Subject to cohort schedule"}
-                  </div>
+              {/* 4-Column Quick Specification Strip (Strict rule: NO course levels displayed) */}
+              <div className="grid grid-cols-2 md:grid-cols-4 border-t border-l border-[#E6E2D8] bg-[#ffffff] pt-0">
+                <div className="p-4 sm:p-5 border-r border-b border-[#E6E2D8]">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#4a4a46] flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-[#004B87]" /> Duration
+                  </span>
+                  <p className="text-xs sm:text-sm font-semibold text-[#161616] mt-1">
+                    {course.duration || "Contact For Batch"}
+                  </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1">
-                  <div className="text-[#687786] text-[10px] uppercase font-bold tracking-wider flex items-center gap-1.5">
-                    <Laptop className="w-3.5 h-3.5 text-[#347EB7]" />
-                    <span>Delivery Format</span>
-                  </div>
-                  <div className="font-bold text-black text-xs sm:text-sm">
-                    {course.delivery_mode || "Classroom / Online / Corporate"}
-                  </div>
+                <div className="p-4 sm:p-5 border-r border-b border-[#E6E2D8]">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#4a4a46] flex items-center gap-1.5">
+                    <Laptop className="w-3.5 h-3.5 text-[#004B87]" /> Delivery Format
+                  </span>
+                  <p className="text-xs sm:text-sm font-semibold text-[#161616] mt-1">
+                    {course.delivery_mode || "Hybrid / On-Site"}
+                  </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1">
-                  <div className="text-[#687786] text-[10px] uppercase font-bold tracking-wider flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-[#347EB7]" />
-                    <span>Program Scope</span>
-                  </div>
-                  <div className="font-bold text-black text-xs sm:text-sm">
-                    {isStudentSubject ? "Academic Bridging" : "Professional Qualification"}
-                  </div>
+                <div className="p-4 sm:p-5 border-r border-b border-[#E6E2D8]">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#4a4a46] flex items-center gap-1.5">
+                    <Layers className="w-3.5 h-3.5 text-[#2E7D32]" /> Program Code
+                  </span>
+                  <p className="text-xs sm:text-sm font-mono font-semibold text-[#161616] mt-1">
+                    {course.code}
+                  </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#E5F1FA] border border-[#347EB7]/30 shadow-sm space-y-1">
-                  <div className="text-[#153653] text-[10px] uppercase font-bold tracking-wider flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#347EB7]" />
-                    <span>Fee Structure</span>
-                  </div>
-                  <div className="font-bold text-[#153653] text-xs sm:text-sm">
+                <div className="p-4 sm:p-5 border-r border-b border-[#E6E2D8]">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#4a4a46] flex items-center gap-1.5">
+                    <Award className="w-3.5 h-3.5 text-[#2E7D32]" /> Fee Policy
+                  </span>
+                  <p className="text-xs sm:text-sm font-semibold text-[#2E7D32] mt-1">
                     Concessions Available
-                  </div>
+                  </p>
                 </div>
               </div>
 
-              {/* Academic Transparency Note for Student Subjects */}
               {isStudentSubject && (
-                <div className="p-4 rounded-xl bg-white border-l-4 border-[#347EB7] shadow-sm text-xs text-[#687786] space-y-1">
-                  <span className="font-bold text-[#153653] block">Academic Transparency Notice:</span>
-                  <p>
-                    Haridra Food Safety Assurance Pvt. Ltd. provides specialized industry-oriented training and enrichment modules to complement university curricula. Haridra does not award university degrees.
-                  </p>
+                <div className="p-4 bg-[#ffffff] border border-[#E6E2D8] border-l-4 border-l-[#004B87] text-xs text-[#4a4a46] leading-relaxed">
+                  <strong className="text-[#161616]">Academic Transparency Notice:</strong>{" "}
+                  This module provides applied industry skill enrichment and does not constitute an academic university degree conferred by Haridra Food Safety Assurance.
                 </div>
               )}
             </div>
@@ -160,47 +185,94 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
         </section>
 
         {/* =========================================================================
-            SECTION 2-10 — MAIN CONTENT & APPLICATION GRID
+            SECTION 2 — SYLLABUS, OUTCOMES & COURSE ENQUIRY RAIL
             ========================================================================= */}
-        <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
+        <section className="py-14 lg:py-20 bg-[#FDFCF8]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-              
-              {/* Left Column (Span 7): Curriculum, Scope, Applications */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              {/* Left Column (Span 7) */}
               <div className="lg:col-span-7 space-y-10">
-
-                {/* SECTION 2 — PROGRAM OVERVIEW */}
-                <div className="bg-[#F5F7F9] rounded-2xl p-7 border border-slate-200 space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#347EB7]">
+                {/* Program Overview */}
+                <div className="bg-[#ffffff] border border-[#E6E2D8] p-7 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-[#004B87]">
                     <BookOpen className="w-4 h-4" />
                     <span>Program Overview</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-heading font-black text-black">
-                    Comprehensive Subject Understanding
+                  <h2 className="text-2xl font-heading font-normal text-[#161616] tracking-[-0.02em]">
+                    Comprehensive Technical Scope
                   </h2>
-                  <p className="text-sm text-[#253443] leading-relaxed">
+                  <p className="text-sm text-[#4a4a46] leading-relaxed">
                     {course.full_description || course.short_description}
                   </p>
                 </div>
 
-                {/* SECTION 3 — WHO SHOULD ATTEND / TARGET AUDIENCE */}
+                {/* Curriculum Modules (if provided) */}
+                {course.curriculum && course.curriculum.length > 0 && (
+                  <div className="space-y-4">
+                    <div className="space-y-1">
+                      <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#2E7D32] block">
+                        Structured Syllabus
+                      </span>
+                      <h3 className="text-xl font-heading font-medium text-[#161616]">
+                        Curriculum & Module Breakdown
+                      </h3>
+                    </div>
+
+                    <div className="border-t border-l border-[#E6E2D8] bg-[#ffffff]">
+                      {course.curriculum.map((mod, idx) => (
+                        <div
+                          key={idx}
+                          className="p-6 border-r border-b border-[#E6E2D8] space-y-3"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-3">
+                              <span className="text-xs font-mono font-semibold text-[#004B87]">
+                                {mod.module || `Module 0${idx + 1}`}
+                              </span>
+                              <h4 className="text-base font-semibold text-[#161616]">
+                                {mod.title}
+                              </h4>
+                            </div>
+                          </div>
+                          {mod.topics && mod.topics.length > 0 && (
+                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                              {mod.topics.map((topic, tIdx) => (
+                                <li
+                                  key={tIdx}
+                                  className="flex items-start gap-2 text-xs text-[#4a4a46]"
+                                >
+                                  <Check className="w-3.5 h-3.5 text-[#2E7D32] shrink-0 mt-0.5" />
+                                  <span>{topic}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Target Audience */}
                 {course.target_audience && course.target_audience.length > 0 && (
                   <div className="space-y-4">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#347EB7]">
-                      <Users className="w-4 h-4" />
-                      <span>Target Audience</span>
+                    <div className="space-y-1">
+                      <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#004B87] flex items-center gap-2">
+                        <Users className="w-4 h-4" />
+                        <span>Target Audience</span>
+                      </span>
+                      <h3 className="text-xl font-heading font-medium text-[#161616]">
+                        Who Should Attend This Program
+                      </h3>
                     </div>
-                    <h3 className="text-lg sm:text-xl font-heading font-black text-black">
-                      Who Should Attend This Program
-                    </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {course.target_audience.map((item, idx) => (
                         <div
                           key={idx}
-                          className="p-4 rounded-xl bg-white border border-slate-200 flex items-start gap-3 shadow-sm hover:border-[#347EB7]/40 transition-colors"
+                          className="p-4 bg-[#ffffff] border border-[#E6E2D8] flex items-start gap-3"
                         >
-                          <Check className="w-4 h-4 text-[#347EB7] shrink-0 mt-0.5" />
-                          <span className="text-xs sm:text-sm text-[#253443] font-medium leading-relaxed">
+                          <Check className="w-4 h-4 text-[#004B87] shrink-0 mt-0.5" />
+                          <span className="text-xs sm:text-sm text-[#161616] leading-relaxed">
                             {item}
                           </span>
                         </div>
@@ -209,23 +281,26 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                   </div>
                 )}
 
-                {/* SECTION 4 — WHAT YOU WILL LEARN / CORE COMPETENCIES */}
+                {/* Core Competencies / Learning Outcomes */}
                 {course.learning_outcomes && course.learning_outcomes.length > 0 && (
                   <div className="space-y-4">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#347EB7]">
-                      <GraduationCap className="w-4 h-4" />
-                      <span>Core Competencies</span>
+                    <div className="space-y-1">
+                      <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#2E7D32] flex items-center gap-2">
+                        <GraduationCap className="w-4 h-4" />
+                        <span>Core Competencies</span>
+                      </span>
+                      <h3 className="text-xl font-heading font-medium text-[#161616]">
+                        What You Will Learn
+                      </h3>
                     </div>
-                    <h3 className="text-lg sm:text-xl font-heading font-black text-black">
-                      What You Will Learn
-                    </h3>
-                    <div className="p-6 rounded-2xl bg-[#F5F7F9] border border-slate-200 space-y-3">
+                    <div className="bg-[#ffffff] border border-[#E6E2D8] divide-y divide-[#E6E2D8]">
                       {course.learning_outcomes.map((outcome, idx) => (
-                        <div key={idx} className="flex items-start gap-3 py-2 border-b border-slate-200/80 last:border-none">
-                          <div className="w-5 h-5 rounded-full bg-[#E5F1FA] text-[#153653] flex items-center justify-center shrink-0 mt-0.5">
-                            <Check className="w-3.5 h-3.5 text-[#347EB7]" />
-                          </div>
-                          <span className="text-xs sm:text-sm text-[#253443] font-medium leading-relaxed">
+                        <div
+                          key={idx}
+                          className="flex items-start gap-3 px-6 py-4"
+                        >
+                          <Check className="w-4 h-4 text-[#2E7D32] shrink-0 mt-0.5" />
+                          <span className="text-xs sm:text-sm text-[#161616] leading-relaxed">
                             {outcome}
                           </span>
                         </div>
@@ -234,99 +309,91 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                   </div>
                 )}
 
-                {/* SECTION 5 — PRACTICAL INDUSTRY APPLICATIONS */}
+                {/* Workplace Impact */}
                 <div className="space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#347EB7]">
-                    <Briefcase className="w-4 h-4" />
-                    <span>Workplace Impact</span>
+                  <div className="space-y-1">
+                    <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#004B87] flex items-center gap-2">
+                      <Briefcase className="w-4 h-4" />
+                      <span>Workplace Impact</span>
+                    </span>
+                    <h3 className="text-xl font-heading font-medium text-[#161616]">
+                      Practical Industry Applications
+                    </h3>
                   </div>
-                  <h3 className="text-lg sm:text-xl font-heading font-black text-black">
-                    Practical Industry Applications
-                  </h3>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2">
-                      <h4 className="text-sm font-bold text-black flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-[#347EB7]"></span>
-                        <span>Factory & Facility Compliance</span>
+                    <div className="p-6 bg-[#ffffff] border border-[#E6E2D8] border-t-4 border-t-[#004B87] space-y-2">
+                      <h4 className="text-sm font-semibold text-[#161616]">
+                        Factory & Facility Compliance
                       </h4>
-                      <p className="text-xs text-[#687786] leading-relaxed">
-                        Direct application to pre-operational hygiene audits, CCP log verification, and handling health department inspections.
+                      <p className="text-xs text-[#4a4a46] leading-relaxed">
+                        Direct application to pre-operational hygiene audits, CCP log verification, and handling statutory food safety inspections.
                       </p>
                     </div>
 
-                    <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2">
-                      <h4 className="text-sm font-bold text-black flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-[#347EB7]"></span>
-                        <span>Quality Assurance & Testing</span>
+                    <div className="p-6 bg-[#ffffff] border border-[#E6E2D8] border-t-4 border-t-[#2E7D32] space-y-2">
+                      <h4 className="text-sm font-semibold text-[#161616]">
+                        Quality Assurance & Testing
                       </h4>
-                      <p className="text-xs text-[#687786] leading-relaxed">
+                      <p className="text-xs text-[#4a4a46] leading-relaxed">
                         Execution of microbiological swab plans, raw material intake verification, and Certificate of Analysis (COA) reviews.
                       </p>
                     </div>
                   </div>
                 </div>
 
-                {/* SECTION 6 & 7 — DELIVERY FORMAT & SCHEDULE PLACEHOLDER */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="p-6 rounded-2xl bg-[#F5F7F9] border border-slate-200 space-y-2">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#153653] flex items-center gap-1.5">
-                      <Laptop className="w-4 h-4 text-[#347EB7]" />
-                      <span>Delivery Formats</span>
-                    </h4>
-                    <p className="text-xs text-[#253443] leading-relaxed">
-                      Available through Interactive Online Classrooms, On-Campus University Workshops, and Tailored On-Site Corporate Sessions for processing plants.
+                {/* Delivery, Assessment & Certification Transparency */}
+                <div className="bg-[#ffffff] border border-[#E6E2D8] divide-y divide-[#E6E2D8]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#E6E2D8]">
+                    <div className="p-6 space-y-2">
+                      <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#004B87] flex items-center gap-1.5">
+                        <Laptop className="w-4 h-4" />
+                        <span>Delivery Formats</span>
+                      </h4>
+                      <p className="text-xs text-[#4a4a46] leading-relaxed">
+                        Available via live interactive online classrooms, on-campus university workshops, and on-site factory training batches.
+                      </p>
+                    </div>
+                    <div className="p-6 space-y-2">
+                      <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#004B87] flex items-center gap-1.5">
+                        <FileCheck2 className="w-4 h-4" />
+                        <span>Assessment Standards</span>
+                      </h4>
+                      <p className="text-xs text-[#4a4a46] leading-relaxed">
+                        Case-based exercises, hazard identification drills, and an objective end-of-module evaluation to verify applied competency.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-[#F4F1EA] space-y-2">
+                    <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#161616]">
+                      <Award className="w-4 h-4 text-[#2E7D32]" />
+                      <span>Certification Transparency</span>
+                    </div>
+                    <p className="text-xs text-[#161616] leading-relaxed">
+                      {course.certificate_details ||
+                        "A verifiable Certificate of Completion is awarded by Haridra Food Safety Assurance Pvt. Ltd. upon meeting evaluation criteria."}
+                    </p>
+                    <p className="text-xs text-[#4a4a46] pt-2 border-t border-[#E6E2D8]">
+                      {course.is_eosh_accredited ? (
+                        <>
+                          <strong className="text-[#2E7D32]">EOSH UK Accredited:</strong>{" "}
+                          Issued under official European Organization for Safety and Health (UK) accredited scope.
+                        </>
+                      ) : (
+                        <>
+                          <strong className="text-[#161616]">Haridra Technical Award:</strong>{" "}
+                          Conferred under Haridra Institutional Standards for Food Safety & Hygiene Assurance.
+                        </>
+                      )}
                     </p>
                   </div>
-
-                  <div className="p-6 rounded-2xl bg-[#F5F7F9] border border-slate-200 space-y-2">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#153653] flex items-center gap-1.5">
-                      <Clock className="w-4 h-4 text-[#347EB7]" />
-                      <span>Schedule & Duration</span>
-                    </h4>
-                    <p className="text-xs text-[#253443] leading-relaxed">
-                      {course.duration || "Subject to cohort schedule. Contact training coordinators for the upcoming academic calendar and corporate batch timelines."}
-                    </p>
-                  </div>
                 </div>
 
-                {/* SECTION 8 — ASSESSMENT & VERIFICATION */}
-                <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-3">
-                  <h4 className="text-sm font-heading font-black text-black flex items-center gap-2">
-                    <FileCheck2 className="w-4 h-4 text-[#347EB7]" />
-                    <span>Assessment & Evaluation Standards</span>
-                  </h4>
-                  <p className="text-xs text-[#687786] leading-relaxed">
-                    Participants undergo continuous case-based assignments, practical hazard identification simulations, and an objective end-of-module assessment to verify applied competency.
-                  </p>
-                </div>
-
-                {/* SECTION 9 — CERTIFICATION & CREDENTIAL TRANSPARENCY */}
-                <div className="p-6 rounded-2xl bg-[#E5F1FA] border border-[#347EB7]/30 space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#153653]">
-                    <Award className="w-4 h-4 text-[#347EB7]" />
-                    <span>Certification Transparency</span>
-                  </div>
-                  <h4 className="text-base font-heading font-black text-black">
-                    Credential Award & Verification Scope
-                  </h4>
-                  <p className="text-xs text-[#253443] leading-relaxed">
-                    {course.certificate_details || "A verifiable Certificate of Completion is awarded by Haridra Food Safety Assurance Pvt. Ltd. upon meeting course evaluation criteria."}
-                  </p>
-                  {course.is_eosh_accredited ? (
-                    <div className="pt-2 text-xs text-[#153653] border-t border-[#347EB7]/20">
-                      <strong>EOSH UK Accredited:</strong> Issued under official European Organization for Safety and Health (UK) accredited scope. Candidate credentials can be authenticated via the official registry.
-                    </div>
-                  ) : (
-                    <div className="pt-2 text-xs text-[#687786] border-t border-[#347EB7]/20">
-                      <strong>Haridra Technical Award:</strong> Conferred under Haridra Industry Standards for Food Safety & Hygiene Assurance.
-                    </div>
-                  )}
-                </div>
-
-                {/* SECTION 10 — RELATED PROGRAMS */}
+                {/* Related Modules */}
                 {relatedCourses.length > 0 && (
-                  <div className="space-y-4 pt-4 border-t border-slate-200">
-                    <h3 className="text-lg font-heading font-black text-black">
+                  <div className="space-y-4 pt-4">
+                    <h3 className="text-xl font-heading font-medium text-[#161616]">
                       Related Training Modules
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -334,16 +401,18 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                         <Link
                           key={rel.id}
                           href={`/training-programs/${rel.slug}`}
-                          className="group p-4 rounded-xl bg-[#F5F7F9] border border-slate-200 hover:border-[#347EB7] transition-all flex flex-col justify-between"
+                          className="group p-5 bg-[#ffffff] border border-[#E6E2D8] hover:border-[#004B87] transition-colors flex flex-col justify-between space-y-3"
                         >
                           <div className="space-y-1.5">
-                            <span className="text-[10px] font-mono font-bold text-[#153653]">{rel.code}</span>
-                            <h5 className="text-xs font-bold text-black group-hover:text-[#347EB7] line-clamp-2 leading-snug">
+                            <span className="text-[10px] font-mono font-semibold text-[#004B87]">
+                              {rel.code}
+                            </span>
+                            <h5 className="text-xs font-semibold text-[#161616] group-hover:text-[#004B87] line-clamp-2 leading-snug">
                               {rel.title}
                             </h5>
                           </div>
-                          <div className="mt-3 flex items-center gap-1 text-[11px] font-bold text-[#347EB7]">
-                            <span>Details</span>
+                          <div className="flex items-center gap-1 text-[11px] font-semibold text-[#2E7D32]">
+                            <span>View Syllabus</span>
                             <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                           </div>
                         </Link>
@@ -351,43 +420,42 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                     </div>
                   </div>
                 )}
-
               </div>
 
-              {/* Right Column (Span 5): SECTION 11 — DIRECT COURSE ENQUIRY FORM */}
-              <div className="lg:col-span-5">
-                <div className="sticky top-28 space-y-6">
-                  <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6">
-                    <div className="space-y-1.5 border-b border-slate-200 pb-4">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#347EB7] font-heading">
-                        Direct Application
-                      </span>
-                      <h3 className="text-xl font-heading font-black text-black">
-                        Enquire About This Program
-                      </h3>
-                      <p className="text-xs text-[#687786]">
-                        Submit your details to receive the comprehensive syllabus, cohort schedule, and concession terms.
-                      </p>
-                    </div>
-
-                    <EnquiryForm
-                      defaultType={isStudentSubject ? "training" : "training"}
-                      defaultCourseName={course.title}
-                      defaultSubject={`Enquiry: ${course.code} - ${course.title}`}
-                      sourceContext={course.code}
-                    />
-
-                    {/* Concessions Notice */}
-                    <div className="p-4 rounded-xl bg-[#F5F7F9] border border-slate-200 text-xs text-[#687786] space-y-1">
-                      <div className="font-bold text-[#153653]">Institutional & Group Concessions</div>
-                      <p>
-                        Concessional fee structures apply for accredited university student batches, corporate team nominations (5+ seats), and institutional partner colleges.
-                      </p>
-                    </div>
+              {/* Right Column (Span 5): Direct Enquiry Form */}
+              <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+                <div className="bg-[#ffffff] border border-[#E6E2D8] border-t-4 border-t-[#004B87] p-6 sm:p-8 space-y-6">
+                  <div className="space-y-2 pb-4 border-b border-[#E6E2D8]">
+                    <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#004B87] block">
+                      Program Registration
+                    </span>
+                    <h3 className="text-2xl font-heading font-normal text-[#161616]">
+                      Enquire About This Program
+                    </h3>
+                    <p className="text-xs text-[#4a4a46] leading-relaxed">
+                      Receive the complete module breakdown, upcoming batch schedule, and corporate or student concessions.
+                    </p>
                   </div>
+
+                  <EnquiryForm
+                    defaultType={
+                      isStudentSubject ? "student_training" : "professional_training"
+                    }
+                    defaultSubject={`Enquiry for ${course.title} (${course.code})`}
+                    defaultCourseName={`${course.title} (${course.code})`}
+                    sourceContext={`/training-programs/${course.slug}`}
+                  />
+                </div>
+
+                <div className="p-6 bg-[#004B87] text-white space-y-2">
+                  <h4 className="text-sm font-semibold text-white">
+                    Student & Institutional Concessions
+                  </h4>
+                  <p className="text-xs text-white/85 leading-relaxed">
+                    Group registrations for university departments and corporate factory batches receive institutional pricing. Mention your cohort size in your enquiry.
+                  </p>
                 </div>
               </div>
-
             </div>
           </div>
         </section>
