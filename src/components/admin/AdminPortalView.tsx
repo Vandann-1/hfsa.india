@@ -125,10 +125,10 @@ export default function AdminPortalView({
 
   // Settings State
   const [settingsForm, setSettingsForm] = useState({
-    primary_phone: "+91 98765 43210",
-    whatsapp_number: "+919876543210",
-    primary_email: "contact@haridrafoodsafety.com",
-    training_email: "training@haridrafoodsafety.com",
+    primary_phone: "+91 9404963449",
+    whatsapp_number: "+919404963449",
+    primary_email: "hfsaindia@gmail.com",
+    training_email: "work@hfsaindia.com",
     office_address: "Corporate Suite 402, Food & Bio-Innovation Park, Bangalore, Karnataka - 560001, India",
     operating_hours: "Monday to Saturday: 09:30 AM – 06:30 PM IST"
   });

@@ -98,6 +98,8 @@ export interface CourseItem {
   is_published: boolean;
   image_url?: string;
   program_type?: 'professional_award' | 'student_subject';
+  training_track?: 'industrial' | 'food-safety' | 'product-development';
+  internship_included?: boolean;
   academic_track?: string;
   academic_category_name?: string;
   practical_applications?: string[];

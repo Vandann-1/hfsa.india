@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, PhoneCall } from "lucide-react";
+import { ArrowUpRight, PhoneCall, Mail } from "lucide-react";
 
 const HEAD_LINKS = [
   { label: "Home", href: "/" },
@@ -49,14 +49,39 @@ export default function Footer() {
               Independent food safety consultancy, hygiene audits, quality assurance, and industry-aligned education.
             </p>
 
-            <div className="pt-1">
-              <a
-                href="tel:+919791082789"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-neutral-300 hover:text-white transition-colors"
-              >
-                <PhoneCall className="w-3.5 h-3.5 text-[#81C784]" />
-                <span>+91 97910 82789</span>
-              </a>
+            <div className="pt-1 space-y-2 text-xs font-semibold text-neutral-300">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <a
+                  href="tel:+919404963449"
+                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                >
+                  <PhoneCall className="w-3.5 h-3.5 text-[#81C784]" />
+                  <span>+91 9404963449</span>
+                </a>
+                <span className="text-neutral-600">/</span>
+                <a
+                  href="tel:+917709573367"
+                  className="hover:text-white transition-colors"
+                >
+                  +91 7709573367
+                </a>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <a
+                  href="mailto:hfsaindia@gmail.com"
+                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5 text-[#81C784]" />
+                  <span>hfsaindia@gmail.com</span>
+                </a>
+                <span className="text-neutral-600">/</span>
+                <a
+                  href="mailto:work@hfsaindia.com"
+                  className="hover:text-white transition-colors"
+                >
+                  work@hfsaindia.com
+                </a>
+              </div>
             </div>
           </div>
 

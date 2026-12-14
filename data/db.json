@@ -182,7 +182,7 @@
       "certificate_details": "Haridra Professional Award in Food Safety Management upon passing technical evaluation.",
       "featured": true,
       "is_published": true,
-      "image_url": "/images/training-btech-food-tech.jpg",
+      "image_url": "/images/gallery/haridra-training-center-stage.jpg",
       "program_type": "professional_award"
     },
     {
@@ -392,7 +392,7 @@
       "certificate_details": "Haridra Award in Food Safety Manufacturing.",
       "featured": true,
       "is_published": true,
-      "image_url": "/images/training-btech-food-tech.jpg",
+      "image_url": "/images/gallery/fostac-level2-advance-manufacturing.jpg",
       "program_type": "professional_award"
     },
     {
@@ -462,7 +462,7 @@
       "certificate_details": "Haridra Award in Food Safety Retail.",
       "featured": false,
       "is_published": true,
-      "image_url": "/images/food-safety-training-lab.jpg",
+      "image_url": "/images/food-safety-vs-quality.jpg",
       "program_type": "professional_award"
     },
     {
@@ -602,7 +602,7 @@
       "certificate_details": "Haridra Award in Food Safety Supervision.",
       "featured": true,
       "is_published": true,
-      "image_url": "/images/food-safety-training-lab.jpg",
+      "image_url": "/images/gallery/seminar-hall-training-lecture.jpg",
       "program_type": "professional_award"
     },
     {
@@ -672,7 +672,7 @@
       "certificate_details": "Haridra Award in Food Safety Hazards.",
       "featured": false,
       "is_published": true,
-      "image_url": "/images/training-bsc-food-science.jpg",
+      "image_url": "/images/gallery/written-assessment-workshop.jpg",
       "program_type": "professional_award"
     },
     {
@@ -742,7 +742,7 @@
       "certificate_details": "Haridra Award in Food Quality Control (FQC).",
       "featured": true,
       "is_published": true,
-      "image_url": "/images/training-btech-food-tech.jpg",
+      "image_url": "/images/gallery/practical-food-testing-assessment.jpg",
       "program_type": "professional_award"
     },
     {
@@ -882,7 +882,7 @@
       "certificate_details": "Haridra Award in Food Safety and Sanitation for Food Manufacturers.",
       "featured": true,
       "is_published": true,
-      "image_url": "/images/training-btech-food-tech.jpg",
+      "image_url": "/images/gallery/industry-field-team-outreach.jpg",
       "program_type": "professional_award"
     },
     {
@@ -2104,6 +2104,588 @@
       "program_type": "student_subject",
       "academic_track": "bsc-hotel-mgmt",
       "academic_category_name": "B.Sc. Hotel Management"
+    },
+    {
+      "id": 301,
+      "title": "Industrial Food Plant Operations & Internship Program",
+      "slug": "industrial-food-plant-operations-internship",
+      "code": "HFSA-IND-01",
+      "category_name": "Industrial Training",
+      "duration": "4 to 6 Weeks (Flexible Internship Cohort)",
+      "delivery_mode": "Offline (Plant / Lab) & Online Hybrid",
+      "fee": "Student & Institutional Concessions Available",
+      "is_eosh_accredited": false,
+      "accreditation_details": "Issued by Haridra Food Safety Assurance Pvt. Ltd. — Industry-Integrated Internship & Skill Certification.",
+      "short_description": "Hands-on industrial training and internship immersion covering manufacturing line workflows, GMP/SSOP compliance, raw material intake, and shift QA documentation.",
+      "full_description": "Designed to bridge university education and real factory floor expectations, this internship-integrated program immerses students and early-career technologists in commercial food processing operations. Participants learn end-to-end plant workflows from raw material receiving and line clearance to finished goods release, traceability, and statutory compliance documentation.",
+      "target_audience": [
+        "B.Tech / B.Sc. / M.Sc. Food Technology, Microbiology & Agriculture students",
+        "Final-year interns seeking structured industry exposure",
+        "Fresh graduates preparing for QA/QC and production executive roles",
+        "University departments organizing industrial training cohorts"
+      ],
+      "learning_outcomes": [
+        "Execute raw material intake inspections, COA verification, and vendor checks",
+        "Monitor Good Manufacturing Practices (GMP), hygiene zoning, and line clearance",
+        "Maintain daily shift production, CCP, and batch traceability logs",
+        "Complete a guided industrial case study and project report for internship credit"
+      ],
+      "curriculum": [
+        {
+          "module": "Module 1",
+          "title": "Plant Layout, Zoning & Process Flow",
+          "topics": [
+            "Raw, low-care, and high-care facility zoning",
+            "Personnel, material, and waste traffic separation",
+            "Good Manufacturing Practices (GMP) on active lines"
+          ]
+        },
+        {
+          "module": "Module 2",
+          "title": "Incoming Material & Line Clearance",
+          "topics": [
+            "Raw material receiving & COA verification",
+            "Shift changeover and allergen line clearance",
+            "Foreign body controls (sieves, magnets, metal detectors)"
+          ]
+        },
+        {
+          "module": "Module 3",
+          "title": "In-Process QA & Sanitation Logs",
+          "topics": [
+            "In-process weight, seal, and temperature checks",
+            "Sanitation SOP (SSOP) & CIP cycle monitoring",
+            "Calibration and daily deviation log sheets"
+          ]
+        },
+        {
+          "module": "Module 4",
+          "title": "Traceability, Dispatch & Internship Project",
+          "topics": [
+            "Batch coding, FIFO/FEFO warehousing & dispatch checks",
+            "Mock recall and root-cause CAPA exercises",
+            "Guided industrial internship report & technical viva"
+          ]
+        }
+      ],
+      "eligibility": "Open to food science, biotechnology, agriculture, and life-science students or fresh graduates.",
+      "certificate_details": "Haridra Industrial Training & Internship Completion Certificate upon successful project assessment.",
+      "featured": true,
+      "is_published": true,
+      "image_url": "/images/gallery/fostac-level2-advance-manufacturing.jpg",
+      "program_type": "professional_award",
+      "training_track": "industrial",
+      "internship_included": true
+    },
+    {
+      "id": 302,
+      "title": "Industrial QA/QC Laboratory & Analytical Testing Training",
+      "slug": "industrial-qa-qc-laboratory-testing-training",
+      "code": "HFSA-IND-02",
+      "category_name": "Industrial Training",
+      "duration": "2 to 4 Weeks (Online / Offline Lab)",
+      "delivery_mode": "Offline Lab Practical & Online Interactive",
+      "fee": "Student & Group Concessions Available",
+      "is_eosh_accredited": false,
+      "accreditation_details": "Issued by Haridra Food Safety Assurance Pvt. Ltd. — Technical Laboratory Competency Program.",
+      "short_description": "Practical laboratory training covering proximate food analysis, microbiological swabbing & plating, instrument calibration, and COA batch release workflows.",
+      "full_description": "Quality control laboratories require precision, repeatability, and strict adherence to standard analytical methods. This program equips trainees with hands-on proficiency in physicochemical testing (moisture, pH, acidity, Brix, viscosity), microbiological environmental monitoring, equipment calibration, and Out-of-Specification (OOS) investigation.",
+      "target_audience": [
+        "Aspiring QA/QC chemists and microbiologists",
+        "Food Science & Technology undergraduate and postgraduate interns",
+        "Junior laboratory analysts in food & beverage plants",
+        "Academic batches seeking practical lab instrumentation exposure"
+      ],
+      "learning_outcomes": [
+        "Perform routine physicochemical tests including moisture, pH, Brix, and titratable acidity",
+        "Execute aseptic surface swabbing, ATP testing, and total plate count workflows",
+        "Calibrate pH meters, refractometers, analytical balances, and thermometers",
+        "Draft accurate Certificates of Analysis (COA) and OOS deviation reports"
+      ],
+      "curriculum": [
+        {
+          "module": "Module 1",
+          "title": "Good Laboratory Practices (GLP) & Sampling",
+          "topics": [
+            "Representative sampling plans (AQL & composite sampling)",
+            "Lab safety, glassware sterilization & reagent prep",
+            "Sample chain-of-custody and retention storage"
+          ]
+        },
+        {
+          "module": "Module 2",
+          "title": "Physicochemical Quality Testing",
+          "topics": [
+            "Moisture, ash, and water activity determination",
+            "pH, titratable acidity, Brix, and viscosity checks",
+            "Packaging seal integrity and vacuum decay testing"
+          ]
+        },
+        {
+          "module": "Module 3",
+          "title": "Microbiological & Hygiene Verification",
+          "topics": [
+            "Media preparation, serial dilutions, and pour plating",
+            "ATP bioluminescence & surface swabbing protocols",
+            "Water potability & personnel hand-swab monitoring"
+          ]
+        },
+        {
+          "module": "Module 4",
+          "title": "Calibration, COA & OOS Investigation",
+          "topics": [
+            "Daily instrument calibration & buffer verification",
+            "Interpreting lab trends & Out-of-Specification (OOS) handling",
+            "Issuing batch release COAs and audit documentation"
+          ]
+        }
+      ],
+      "eligibility": "Students or graduates in Food Technology, Chemistry, Microbiology, or Dairy/Agri Sciences.",
+      "certificate_details": "Haridra Certificate in Industrial QA/QC Laboratory & Analytical Testing.",
+      "featured": false,
+      "is_published": true,
+      "image_url": "/images/gallery/practical-food-testing-assessment.jpg",
+      "program_type": "professional_award",
+      "training_track": "industrial",
+      "internship_included": true
+    },
+    {
+      "id": 303,
+      "title": "Industrial Packaging, Process Validation & Plant Engineering",
+      "slug": "industrial-packaging-process-validation-training",
+      "code": "HFSA-IND-03",
+      "category_name": "Industrial Training",
+      "duration": "2 Weeks / Modular Cohort",
+      "delivery_mode": "Offline Factory / Online Live",
+      "fee": "Contact for batch pricing & concessions",
+      "is_eosh_accredited": false,
+      "accreditation_details": "Issued by Haridra Food Safety Assurance Pvt. Ltd. — Industrial Process & Engineering Standard.",
+      "short_description": "Technical industrial training on thermal lethality validation, MAP/vacuum packaging, CIP/COP sanitation engineering, and sanitary equipment design.",
+      "full_description": "Built for production engineers, process technologists, and industrial trainees, this program focuses on the engineering backbone of safe food manufacturing. Topics span pasteurization and retort lethality validation, Modified Atmosphere Packaging (MAP), Clean-In-Place (CIP) fluid dynamics, and hygienic plant design.",
+      "target_audience": [
+        "Production & Process Engineers in food plants",
+        "Food Engineering students & industrial trainees",
+        "Maintenance & CIP sanitation supervisors",
+        "Packaging line leads and QA validation specialists"
+      ],
+      "learning_outcomes": [
+        "Validate thermal processing kill-steps using D-value, z-value, and F0 metrics",
+        "Verify Modified Atmosphere Packaging (MAP) gas ratios and hermetic seal strength",
+        "Optimize Clean-In-Place (CIP) time, temperature, chemical, and flow parameters",
+        "Identify sanitary design gaps such as dead-legs, condensation, and cross-traffic"
+      ],
+      "curriculum": [
+        {
+          "module": "Module 1",
+          "title": "Thermal Processing & Lethality Validation",
+          "topics": [
+            "HTST pasteurization, UHT & retort sterilization",
+            "Flow diversion valves & cold-spot temperature mapping",
+            "F0 calculation & thermal deviation quarantine"
+          ]
+        },
+        {
+          "module": "Module 2",
+          "title": "Industrial Packaging Lines & Integrity",
+          "topics": [
+            "Barrier films, migration limits & food-contact safety",
+            "MAP, vacuum packaging & headspace gas analysis",
+            "Leak detection, burst testing & coding verification"
+          ]
+        },
+        {
+          "module": "Module 3",
+          "title": "CIP / COP Engineering & Biofilm Control",
+          "topics": [
+            "TACT principles (Time, Action, Concentration, Temperature)",
+            "Spray-ball coverage, flow velocity & chemical titration",
+            "Biofilm remediation & pre-op ATP verification"
+          ]
+        },
+        {
+          "module": "Module 4",
+          "title": "Sanitary Plant Design & Utilities",
+          "topics": [
+            "Hygienic floor slopes, drains & air handling (HEPA)",
+            "Potable water, steam & compressed air filtration",
+            "Temporary repair controls & preventive maintenance"
+          ]
+        }
+      ],
+      "eligibility": "Food technology/engineering students, plant engineers, or QA/production personnel.",
+      "certificate_details": "Haridra Technical Certificate in Industrial Packaging & Process Validation.",
+      "featured": false,
+      "is_published": true,
+      "image_url": "/images/training-btech-food-tech.jpg",
+      "program_type": "professional_award",
+      "training_track": "industrial",
+      "internship_included": false
+    },
+    {
+      "id": 304,
+      "title": "HACCP Principles, Food Safety Auditing & Compliance Training",
+      "slug": "haccp-food-safety-auditing-compliance-training",
+      "code": "HFSA-FST-01",
+      "category_name": "Food Safety Training",
+      "duration": "1 to 2 Weeks (Intensive / Internship Track)",
+      "delivery_mode": "Online Live & Offline Classroom",
+      "fee": "Student & Corporate Concessions Available",
+      "is_eosh_accredited": false,
+      "accreditation_details": "Issued by Haridra Food Safety Assurance Pvt. Ltd. — Codex HACCP & FSSAI Schedule 4 Aligned.",
+      "short_description": "Comprehensive training on Codex 7 HACCP principles, hazard analysis, internal hygiene auditing, non-conformance grading, and statutory compliance.",
+      "full_description": "This core Food Safety Training program equips participants to build, implement, and audit compliant Food Safety Management Systems (FSMS). Learners work through real factory hazard scenarios, decision-tree CCP determination, internal audit checklists, CAPA root-cause analysis, and FSSAI statutory preparedness.",
+      "target_audience": [
+        "QA/QC Executives and Food Safety Team Members",
+        "Aspiring internal food safety auditors & consultants",
+        "Food Science, Agriculture & Hotel Management students",
+        "Food Business Operators preparing for statutory inspections"
+      ],
+      "learning_outcomes": [
+        "Apply the 12 steps and 7 Codex principles of HACCP to real production lines",
+        "Conduct risk-ranked hazard analysis across biological, chemical, physical & allergen risks",
+        "Execute objective internal audits and grade Minor, Major & Critical observations",
+        "Draft actionable Corrective and Preventive Action (CAPA) closure reports"
+      ],
+      "curriculum": [
+        {
+          "module": "Module 1",
+          "title": "Prerequisite Programs & Regulatory Baseline",
+          "topics": [
+            "FSSAI Schedule 4 & Codex General Principles of Food Hygiene",
+            "GMP, GHP, pest management & allergen prerequisites",
+            "Food safety vs food quality compliance boundaries"
+          ]
+        },
+        {
+          "module": "Module 2",
+          "title": "HACCP Plan Formulation & CCP Validation",
+          "topics": [
+            "Process flow diagrams & on-site verification",
+            "Hazard severity/likelihood scoring & CCP decision tree",
+            "Critical limits, monitoring logs & deviation procedures"
+          ]
+        },
+        {
+          "module": "Module 3",
+          "title": "Internal Auditing & Inspection Execution",
+          "topics": [
+            "Audit planning, checklist authoring & opening meetings",
+            "Physical walkthrough observation & record sampling",
+            "Objective grading: Minor, Major & Critical non-conformances"
+          ]
+        },
+        {
+          "module": "Module 4",
+          "title": "Root-Cause Analysis, CAPA & Traceability",
+          "topics": [
+            "5-Whys and Fishbone root-cause workshops",
+            "Writing verifiable CAPA plans & closing findings",
+            "Mock recall drills & management review reporting"
+          ]
+        }
+      ],
+      "eligibility": "Open to food industry professionals, supervisors, and science/hospitality students.",
+      "certificate_details": "Haridra Certificate in HACCP Principles & Food Safety Auditing.",
+      "featured": true,
+      "is_published": true,
+      "image_url": "/images/gallery/seminar-hall-training-lecture.jpg",
+      "program_type": "professional_award",
+      "training_track": "food-safety",
+      "internship_included": true
+    },
+    {
+      "id": 305,
+      "title": "Commercial Kitchen, Catering & Hospitality Hygiene Training",
+      "slug": "commercial-kitchen-catering-hygiene-training",
+      "code": "HFSA-FST-02",
+      "category_name": "Food Safety Training",
+      "duration": "3 to 5 Days / Custom Batch",
+      "delivery_mode": "Offline Kitchen On-Site & Online Live",
+      "fee": "Contact for team & campus batch pricing",
+      "is_eosh_accredited": false,
+      "accreditation_details": "Issued by Haridra Food Safety Assurance Pvt. Ltd. — Hospitality & Catering Hygiene Standards.",
+      "short_description": "Practical food safety training for chefs, cloud kitchens, hotel F&B teams, and catering units covering temperature danger zones, allergen safety, and sanitation.",
+      "full_description": "Built for high-pressure culinary and catering environments, this program translates food safety regulations into fast, workable kitchen routines. Participants practice color-coded prep separation, two-stage blast cooling, hot/cold buffet holding, allergen communication, and daily opening/closing hygiene checks.",
+      "target_audience": [
+        "Chefs, Kitchen Supervisors & Cloud Kitchen Teams",
+        "Hotel Management (B.Sc. H&HA) students and culinary interns",
+        "Banquet, Institutional Mess & Event Catering Operators",
+        "QSR & Restaurant Franchise Managers"
+      ],
+      "learning_outcomes": [
+        "Control the 5°C–60°C temperature danger zone across cooking, cooling, and holding",
+        "Prevent cross-contamination using color-coded boards, knives, and storage zoning",
+        "Implement allergen segregation and dietary disclosure protocols",
+        "Run daily kitchen opening, closing, and probe calibration due-diligence logs"
+      ],
+      "curriculum": [
+        {
+          "module": "Module 1",
+          "title": "Kitchen Microbiology & Personal Hygiene",
+          "topics": [
+            "Pathogens in catering: Salmonella, S. aureus & Norovirus",
+            "Handwashing discipline, uniforms & illness reporting",
+            "Safe receiving & chilled/frozen storage standards"
+          ]
+        },
+        {
+          "module": "Module 2",
+          "title": "Time-Temperature Control & Thawing",
+          "topics": [
+            "Safe thawing & core cooking temperature thresholds",
+            "Two-stage cooling & blast chiller protocols",
+            "Hot buffet holding (>=63°C) & insulated transport"
+          ]
+        },
+        {
+          "module": "Module 3",
+          "title": "Cross-Contamination & Allergen Management",
+          "topics": [
+            "Raw vs ready-to-eat prep separation",
+            "Managing major food allergens in shared kitchens",
+            "Delivery packaging & tamper-evident sealing"
+          ]
+        },
+        {
+          "module": "Module 4",
+          "title": "Sanitation, Pest Control & Audit Logs",
+          "topics": [
+            "Two-stage dishwashing & sanitizer concentration checks",
+            "Pest-proofing kitchens & waste disposal routines",
+            "Daily hygiene walkthrough & thermometer logs"
+          ]
+        }
+      ],
+      "eligibility": "Hospitality professionals, culinary staff, and hotel management students.",
+      "certificate_details": "Haridra Certificate in Commercial Kitchen & Catering Food Safety.",
+      "featured": false,
+      "is_published": true,
+      "image_url": "/images/training-bsc-hotel-mgmt.jpg",
+      "program_type": "professional_award",
+      "training_track": "food-safety",
+      "internship_included": false
+    },
+    {
+      "id": 306,
+      "title": "New Product Development (NPD) & Food Formulation Training",
+      "slug": "new-product-development-food-formulation-training",
+      "code": "HFSA-NPD-01",
+      "category_name": "Product Development Training",
+      "duration": "4 Weeks (Online / Offline R&D Lab + Internship)",
+      "delivery_mode": "Offline R&D Lab & Online Hybrid",
+      "fee": "Student & Institutional Concessions Available",
+      "is_eosh_accredited": false,
+      "accreditation_details": "Issued by Haridra Food Safety Assurance Pvt. Ltd. — Applied Food R&D & Formulation Program.",
+      "short_description": "End-to-end New Product Development training covering ideation, functional ingredient selection, lab formulation, pilot-scale trials, and commercial scale-up.",
+      "full_description": "Bringing a safe, appealing, and commercially viable food product to market requires structured R&D methodology. This training takes students, food entrepreneurs, and R&D trainees through the complete NPD lifecycle—from market concept and ingredient functionality to benchtop trials, cost-of-goods modeling, pilot plant scale-up, and technical product specifications.",
+      "target_audience": [
+        "Food Technology, Food Science & Nutrition students and interns",
+        "Aspiring R&D and New Product Development (NPD) technologists",
+        "Food startup founders and D2C packaged food innovators",
+        "QC professionals transitioning into product formulation"
+      ],
+      "learning_outcomes": [
+        "Structure an end-to-end NPD stage-gate workflow from concept to launch",
+        "Select functional hydrocolloids, proteins, sweeteners, and natural preservatives",
+        "Execute iterative benchtop formulation trials and sensory benchmarking",
+        "Translate lab recipes into pilot-scale manufacturing batch sheets and BOMs"
+      ],
+      "curriculum": [
+        {
+          "module": "Module 1",
+          "title": "NPD Stage-Gate & Market Ideation",
+          "topics": [
+            "Consumer trend mapping & product positioning",
+            "Defining target nutrition, clean-label & cost briefs",
+            "Raw material sourcing & supplier specification review"
+          ]
+        },
+        {
+          "module": "Module 2",
+          "title": "Ingredient Functionality & Formulation Science",
+          "topics": [
+            "Proteins, starches, hydrocolloids & emulsifiers",
+            "Clean-label, plant-based & fortified product formulation",
+            "Managing pH, water activity (aw) & texture stability"
+          ]
+        },
+        {
+          "module": "Module 3",
+          "title": "Benchtop Trials & Pilot Scale-Up",
+          "topics": [
+            "Iterative trial design & formulation control logs",
+            "Translating benchtop ratios to factory batch processing",
+            "Costing, yield loss calculation & process parameter tuning"
+          ]
+        },
+        {
+          "module": "Module 4",
+          "title": "Technical Dossier & Internship Capstone",
+          "topics": [
+            "Drafting finished product specifications & HACCP integration",
+            "Commercial launch readiness checklist",
+            "Capstone NPD formulation project & presentation"
+          ]
+        }
+      ],
+      "eligibility": "Open to Food Science/Technology/Nutrition students, R&D trainees, and food entrepreneurs.",
+      "certificate_details": "Haridra Certificate in New Product Development & Food Formulation.",
+      "featured": true,
+      "is_published": true,
+      "image_url": "/images/training-bsc-food-science.jpg",
+      "program_type": "professional_award",
+      "training_track": "product-development",
+      "internship_included": true
+    },
+    {
+      "id": 307,
+      "title": "Shelf-Life Studies, Sensory Science & Packaging R&D",
+      "slug": "shelf-life-sensory-science-packaging-rnd",
+      "code": "HFSA-NPD-02",
+      "category_name": "Product Development Training",
+      "duration": "2 to 3 Weeks (Online / Offline Lab)",
+      "delivery_mode": "Offline Sensory/Lab & Online Interactive",
+      "fee": "Student & Group Concessions Available",
+      "is_eosh_accredited": false,
+      "accreditation_details": "Issued by Haridra Food Safety Assurance Pvt. Ltd. — Product Stability & Sensory Evaluation Program.",
+      "short_description": "Applied training in real-time and accelerated shelf-life study design, hurdle technology, sensory panel analytics, and barrier packaging selection.",
+      "full_description": "Before any new food product can reach retail shelves, its microbial safety, sensory acceptability, and packaging protection must be scientifically validated. This course trains participants to design ASLT (Accelerated Shelf-Life Testing) protocols, execute triangle and QDA sensory panels, apply hurdle preservation, and match barrier packaging to product failure modes.",
+      "target_audience": [
+        "R&D, NPD & Shelf-Life Validation Technologists",
+        "Sensory Analysts and Quality Assurance Specialists",
+        "B.Tech / B.Sc. / M.Sc. Food Science students & interns",
+        "Packaging development executives"
+      ],
+      "learning_outcomes": [
+        "Design real-time and accelerated shelf-life (ASLT) sampling matrices",
+        "Apply hurdle technology (aw, pH, thermal, MAP) to extend shelf stability safely",
+        "Conduct blind discrimination (triangle/duo-trio) and hedonic sensory evaluations",
+        "Select oxygen, moisture, and light-barrier packaging matched to product sensitivity"
+      ],
+      "curriculum": [
+        {
+          "module": "Module 1",
+          "title": "Spoilage Mechanisms & Hurdle Technology",
+          "topics": [
+            "Microbial, oxidative, enzymatic & moisture spoilage",
+            "Water activity, pH & redox potential hurdles",
+            "Natural vs permitted chemical preservation strategies"
+          ]
+        },
+        {
+          "module": "Module 2",
+          "title": "Shelf-Life Study Design (Real-Time & ASLT)",
+          "topics": [
+            "Selecting critical physical, chemical & microbial markers",
+            "Q10 temperature acceleration & storage chamber protocols",
+            "Determining scientific Best Before / Use By dates"
+          ]
+        },
+        {
+          "module": "Module 3",
+          "title": "Sensory Panel Testing & Analytics",
+          "topics": [
+            "Sensory booth setup, coding & panelist screening",
+            "Triangle, duo-trio & 9-point hedonic evaluation",
+            "Quantitative Descriptive Analysis (QDA) & consumer data"
+          ]
+        },
+        {
+          "module": "Module 4",
+          "title": "R&D Packaging Compatibility",
+          "topics": [
+            "OTR/WVTR barrier specs for snacks, dairy & beverages",
+            "MAP gas flushing & active/intelligent packaging",
+            "Transit drop, seal strength & migration validation"
+          ]
+        }
+      ],
+      "eligibility": "Food Science/Technology students, R&D analysts, and QA/packaging teams.",
+      "certificate_details": "Haridra Certificate in Shelf-Life Validation, Sensory Science & Packaging R&D.",
+      "featured": false,
+      "is_published": true,
+      "image_url": "/images/food-safety-training-lab.jpg",
+      "program_type": "professional_award",
+      "training_track": "product-development",
+      "internship_included": true
+    },
+    {
+      "id": 308,
+      "title": "Food Regulatory Labeling, Claims & Commercialization Training",
+      "slug": "food-regulatory-labeling-claims-commercialization",
+      "code": "HFSA-NPD-03",
+      "category_name": "Product Development Training",
+      "duration": "1 to 2 Weeks (Modular Workshop)",
+      "delivery_mode": "Online Live & Offline Classroom",
+      "fee": "Contact for workshop & institutional pricing",
+      "is_eosh_accredited": false,
+      "accreditation_details": "Issued by Haridra Food Safety Assurance Pvt. Ltd. — Regulatory Affairs & Commercialization Standard.",
+      "short_description": "Practical commercialization training covering FSSAI & Codex nutritional labeling, permitted food additives (INS), allergen declarations, and claim substantiation.",
+      "full_description": "Even an innovative formulation will fail commercial launch if its ingredients, additives, or packaging artwork violate food regulations. This focused program guides product developers and regulatory trainees through FSSAI product categorization, INS additive limits, nutrition fact calculation, front-of-pack disclosures, and legal health/nutrition claim substantiation.",
+      "target_audience": [
+        "Regulatory Affairs & Food Compliance Executives",
+        "NPD & Formulation Technologists preparing product launches",
+        "Food Brand Founders & Packaging Artwork Reviewers",
+        "Food Technology & Nutrition students"
+      ],
+      "learning_outcomes": [
+        "Classify products under FSSAI food category codes and verify INS additive limits",
+        "Calculate compliant nutrition fact panels from recipe and lab test data",
+        "Draft legally compliant ingredient lists, allergen boxes, and date markings",
+        "Validate nutrient content and health claims before commercial artwork printing"
+      ],
+      "curriculum": [
+        {
+          "module": "Module 1",
+          "title": "Food Categorization & Additive Compliance",
+          "topics": [
+            "Standardized vs proprietary food classification",
+            "Permitted food additives, INS numbers & GMP limits",
+            "Novel foods, nutraceuticals & regulatory approvals"
+          ]
+        },
+        {
+          "module": "Module 2",
+          "title": "Nutritional Panel & Ingredient Declarations",
+          "topics": [
+            "Calculating energy, macro & micro values per 100g/serving",
+            "Descending weight order & compound ingredient rules",
+            "Mandatory allergen & cross-contact declarations"
+          ]
+        },
+        {
+          "module": "Module 3",
+          "title": "Nutrition Claims & Artwork Verification",
+          "topics": [
+            "FSSAI Advertising & Claims compliance rules",
+            "Front-of-pack icons, veg/non-veg symbols & font sizes",
+            "Artwork proof sign-off checklists before printing"
+          ]
+        },
+        {
+          "module": "Module 4",
+          "title": "Commercial Launch & Audit Readiness",
+          "topics": [
+            "FBO licensing, product approval & recall readiness",
+            "Preparing technical dossiers for retail onboarding",
+            "Case studies on labeling non-conformances & fixes"
+          ]
+        }
+      ],
+      "eligibility": "Food science/nutrition students, regulatory affairs trainees, and NPD professionals.",
+      "certificate_details": "Haridra Certificate in Food Regulatory Labeling & Commercialization.",
+      "featured": false,
+      "is_published": true,
+      "image_url": "/images/food-safety-vs-quality.jpg",
+      "program_type": "professional_award",
+      "training_track": "product-development",
+      "internship_included": false
     }
-  ]
+  ],
+  "settings": {
+    "primary_email": "hfsaindia@gmail.com",
+    "training_email": "work@hfsaindia.com",
+    "primary_phone": "+91 9404963449",
+    "whatsapp_number": "+919404963449"
+  }
 }

@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { AcademicCategory, CourseItem, EnquiryInput } from "@/lib/api";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
+import CourseCard from "@/components/ui/CourseCard";
 import {
   GraduationCap,
   Briefcase,
-  BookOpen,
   CheckCircle2,
   ArrowRight,
   ShieldCheck,
@@ -16,18 +17,29 @@ import {
   Users,
   Search,
   Check,
-  Clock,
-  Layers,
   Send,
   AlertCircle,
   Award,
-  Laptop
+  Laptop,
+  Factory,
+  FlaskConical,
+  ChevronRight,
+  X
 } from "lucide-react";
 
 interface TrainingHubViewProps {
   categories: AcademicCategory[];
   professionalAwards: CourseItem[];
+  allCourses: CourseItem[];
 }
+
+type TrainingTrackId = "industrial" | "food-safety" | "product-development";
+type CatalogFilterId =
+  | "all"
+  | TrainingTrackId
+  | "professional-awards"
+  | "student-modules";
+type ModeFilterId = "all" | "online" | "offline" | "internship";
 
 type AwardDomainFilter =
   | "all"
@@ -35,6 +47,72 @@ type AwardDomainFilter =
   | "manufacturing"
   | "catering_retail"
   | "quality_hazards";
+
+interface TrackConfig {
+  id: TrainingTrackId;
+  title: string;
+  icon: React.ComponentType<{ className?: string }>;
+  mappedSlugs: string[];
+}
+
+const TRAINING_TRACKS: TrackConfig[] = [
+  {
+    id: "industrial",
+    title: "Industrial Training",
+    icon: Factory,
+    mappedSlugs: [
+      "award-in-food-safety-manufacturing",
+      "award-in-food-process-safety-management",
+      "award-in-food-quality-control-fqc",
+      "award-in-food-safety-and-sanitation-for-food-manufacturers",
+      "quality-control-in-food-production",
+      "food-packaging-technology",
+      "organic-farming-practices",
+      "soil-health-assessment"
+    ]
+  },
+  {
+    id: "food-safety",
+    title: "Food Safety Training",
+    icon: ShieldCheck,
+    mappedSlugs: [
+      "award-in-basic-food-safety",
+      "award-in-food-safety-management",
+      "award-in-food-hygiene-and-safety-management",
+      "award-in-food-safety-catering",
+      "award-in-food-safety-retail",
+      "award-in-food-safety-supervision",
+      "award-in-food-safety-hazards",
+      "award-in-food-safety-for-management-professionals",
+      "food-safety-and-hygiene",
+      "food-microbiology-basics",
+      "food-and-beverage-management",
+      "pest-management-techniques"
+    ]
+  },
+  {
+    id: "product-development",
+    title: "Product Development Training",
+    icon: FlaskConical,
+    mappedSlugs: [
+      "sensory-evaluation-of-food-products",
+      "nutritional-labeling-regulations",
+      "introduction-to-food-preservation-techniques",
+      "food-additives-and-their-applications",
+      "flavor-chemistry",
+      "plant-based-foods-and-nutrition"
+    ]
+  }
+];
+
+const CATALOG_FILTER_TABS: { id: CatalogFilterId; label: string }[] = [
+  { id: "all", label: "All Courses" },
+  { id: "industrial", label: "Industrial Training" },
+  { id: "food-safety", label: "Food Safety Training" },
+  { id: "product-development", label: "Product Development Training" },
+  { id: "professional-awards", label: "Professional Awards" },
+  { id: "student-modules", label: "Student Modules" }
+];
 
 const AWARD_DOMAIN_TABS: { id: AwardDomainFilter; label: string }[] = [
   { id: "all", label: "All Awards (12)" },
@@ -49,7 +127,7 @@ function matchesAwardDomain(award: CourseItem, domain: AwardDomainFilter): boole
   const t = award.title.toLowerCase();
   if (domain === "management") {
     return (
-      t.includes("management") && !t.includes("process") && !t.includes("hygiene") ||
+      (t.includes("management") && !t.includes("process") && !t.includes("hygiene")) ||
       t.includes("supervision") ||
       t.includes("management professionals")
     );
@@ -74,8 +152,14 @@ function matchesAwardDomain(award: CourseItem, domain: AwardDomainFilter): boole
 
 export default function TrainingHubView({
   categories,
-  professionalAwards
+  professionalAwards,
+  allCourses
 }: TrainingHubViewProps) {
+  const [catalogSearch, setCatalogSearch] = useState("");
+  const [catalogFilter, setCatalogFilter] = useState<CatalogFilterId>("all");
+  const [modeFilter, setModeFilter] = useState<ModeFilterId>("all");
+  const [showAllCourses, setShowAllCourses] = useState(false);
+
   const [awardSearch, setAwardSearch] = useState("");
   const [awardDomain, setAwardDomain] = useState<AwardDomainFilter>("all");
 
@@ -95,12 +179,88 @@ export default function TrainingHubView({
     course_name: "",
     designation: "",
     participants_count: "1 - 5 participants",
-    preferred_mode: "Hybrid / Campus Workshop",
+    preferred_mode: "Online & Offline (Flexible)",
     message: ""
   });
 
   const [formStatus, setFormStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
+
+  const searchParams = useSearchParams();
+  const trackParam = searchParams.get("track");
+
+  useEffect(() => {
+    if (
+      trackParam === "industrial" ||
+      trackParam === "food-safety" ||
+      trackParam === "product-development"
+    ) {
+      setCatalogFilter(trackParam);
+    }
+  }, [trackParam]);
+
+  const searchedCourses = useMemo(() => {
+    const q = catalogSearch.trim().toLowerCase();
+
+    return allCourses.filter((course) => {
+      if (catalogFilter === "professional-awards" && course.program_type !== "professional_award") {
+        return false;
+      }
+      if (catalogFilter === "student-modules" && course.program_type !== "student_subject") {
+        return false;
+      }
+      if (
+        catalogFilter === "industrial" ||
+        catalogFilter === "food-safety" ||
+        catalogFilter === "product-development"
+      ) {
+        const trackObj = TRAINING_TRACKS.find((t) => t.id === catalogFilter);
+        const matchesTrack =
+          course.training_track === catalogFilter ||
+          Boolean(trackObj?.mappedSlugs.includes(course.slug));
+        if (!matchesTrack) return false;
+      }
+
+      if (modeFilter === "online" && !course.delivery_mode.toLowerCase().includes("online")) {
+        return false;
+      }
+      if (
+        modeFilter === "offline" &&
+        !(
+          course.delivery_mode.toLowerCase().includes("offline") ||
+          course.delivery_mode.toLowerCase().includes("classroom") ||
+          course.delivery_mode.toLowerCase().includes("on-site") ||
+          course.delivery_mode.toLowerCase().includes("lab") ||
+          course.delivery_mode.toLowerCase().includes("plant")
+        )
+      ) {
+        return false;
+      }
+      if (modeFilter === "internship" && !course.internship_included) {
+        return false;
+      }
+
+      if (!q) return true;
+      const haystack = [
+        course.title,
+        course.short_description,
+        course.category_name || "",
+        course.delivery_mode,
+        ...(course.learning_outcomes || [])
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [allCourses, catalogSearch, catalogFilter, modeFilter]);
+
+  const isFilteringCatalog =
+    catalogSearch.trim().length > 0 || catalogFilter !== "all" || modeFilter !== "all";
+
+  const visibleCatalogCourses = useMemo(() => {
+    if (isFilteringCatalog || showAllCourses) return searchedCourses;
+    return searchedCourses.filter((c) => Boolean(c.training_track)).slice(0, 6);
+  }, [searchedCourses, isFilteringCatalog, showAllCourses]);
 
   const activeCategory =
     categories.find((c) => c.id === selectedCategoryTab) || categories[0];
@@ -112,8 +272,7 @@ export default function TrainingHubView({
       if (!q) return true;
       return (
         award.title.toLowerCase().includes(q) ||
-        award.short_description.toLowerCase().includes(q) ||
-        award.code.toLowerCase().includes(q)
+        award.short_description.toLowerCase().includes(q)
       );
     });
   }, [professionalAwards, awardDomain, awardSearch]);
@@ -128,6 +287,11 @@ export default function TrainingHubView({
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     }
+  };
+
+  const handleTrackSelect = (trackId: TrainingTrackId) => {
+    setCatalogFilter(trackId);
+    scrollToSection("course-explorer");
   };
 
   const handleEnquirySubmit = async (e: React.FormEvent) => {
@@ -147,11 +311,11 @@ export default function TrainingHubView({
         course_name:
           formData.course_name ||
           (enquiryPathway === "student"
-            ? "Student Academic Subject"
-            : "Professional Award"),
+            ? "Student / Internship Training Program"
+            : "Corporate / Professional Training Program"),
         subject: `${
-          enquiryPathway === "student" ? "[Student Enquiry]" : "[Professional Enquiry]"
-        } ${formData.course_name || "Training Program"}`,
+          enquiryPathway === "student" ? "[Student / Internship Enquiry]" : "[Professional Enquiry]"
+        } ${formData.course_name || "Food Safety Training Program"}`,
         academic_background:
           enquiryPathway === "student" ? formData.academic_background : undefined,
         institution_name: formData.institution_name,
@@ -162,7 +326,7 @@ export default function TrainingHubView({
         preferred_mode: formData.preferred_mode,
         message:
           formData.message ||
-          "Requesting detailed program syllabus, schedule, and cohort registration."
+          "Requesting detailed program syllabus, online/offline schedule, and internship/cohort registration."
       };
 
       const res = await fetch("/api/enquiries", {
@@ -177,7 +341,7 @@ export default function TrainingHubView({
 
       setFormStatus("success");
       setStatusMessage(
-        "Thank you! Your enquiry has been received. Our academic and technical training coordinators will contact you shortly with the syllabus and schedule."
+        "Thank you! Your enquiry has been received. Our academic and technical training coordinators will contact you shortly with the syllabus, schedule, and online/offline batch options."
       );
       setFormData({
         full_name: "",
@@ -190,7 +354,7 @@ export default function TrainingHubView({
         course_name: "",
         designation: "",
         participants_count: "1 - 5 participants",
-        preferred_mode: "Hybrid / Campus Workshop",
+        preferred_mode: "Online & Offline (Flexible)",
         message: ""
       });
     } catch (err: unknown) {
@@ -206,64 +370,98 @@ export default function TrainingHubView({
   return (
     <div className="bg-[#FDFCF8] text-[#161616]">
       {/* =========================================================================
-          SECTION 1 — EDITORIAL HEADER & TRAINING OVERVIEW
+          SECTION 1 — FOOD SAFETY TRAININGS HERO BANNER & 3-TRACK LAUNCHER
           ========================================================================= */}
+      <section className="relative bg-[#002B4E] text-white border-b border-[#E6E2D8] overflow-hidden">
+        <Image
+          src="/images/gallery/haridra-training-center-stage.jpg"
+          alt="Haridra Food Safety Trainings Center"
+          fill
+          priority
+          className="object-cover opacity-20"
+          sizes="100vw"
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center space-y-3">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#81C784] block">
+            Online &amp; Offline • Internship-Integrated Programs
+          </span>
+          <h1 className="text-3xl sm:text-5xl font-heading font-normal text-white tracking-[-0.03em]">
+            Food Safety Trainings
+          </h1>
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center justify-center gap-2 text-xs text-white/80 font-mono"
+          >
+            <Link href="/" className="hover:text-white transition-colors">
+              Home
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5 text-[#81C784]" />
+            <span className="text-white font-semibold">Food Safety Trainings</span>
+          </nav>
+        </div>
+      </section>
+
       <section className="bg-[#FDFCF8] border-b border-[#E6E2D8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 space-y-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-10">
+          {/* Split Overview: Text Left, Training Visual Right */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-5">
               <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-[#004B87]">
                 <span className="w-6 h-0.5 bg-[#2E7D32]" />
-                <span>Food Safety Education & Professional Certification</span>
+                <span>Industry &amp; Internship Skill Development</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-heading font-normal text-[#161616] leading-[1.08] tracking-[-0.03em]">
-                Industry-ready training built for students and food safety professionals.
-              </h1>
+              <h2 className="text-3xl sm:text-4xl font-heading font-normal text-[#161616] tracking-[-0.025em] leading-[1.12]">
+                Food Safety Trainings
+              </h2>
 
-              <p className="text-base sm:text-lg text-[#4a4a46] leading-relaxed max-w-2xl">
-                Haridra Food Safety Assurance delivers structured supplementary skill modules across four university disciplines alongside twelve competency-driven professional awards aligned with FSSAI, HACCP, and international hygiene systems.
-              </p>
-
-              <div className="flex flex-wrap gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("academic-backgrounds")}
-                  className="inline-flex items-center gap-2.5 bg-[#004B87] hover:bg-[#003366] text-white text-xs sm:text-sm font-semibold px-6 py-3.5 transition-colors cursor-pointer"
-                >
-                  <GraduationCap className="w-4 h-4" />
-                  <span>Explore Student Modules</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("professional-training")}
-                  className="inline-flex items-center gap-2.5 bg-[#2E7D32] hover:bg-[#1B5E20] text-white text-xs sm:text-sm font-semibold px-6 py-3.5 transition-colors cursor-pointer"
-                >
-                  <Briefcase className="w-4 h-4" />
-                  <span>Browse Professional Awards</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("enquiry-section")}
-                  className="inline-flex items-center gap-2 border border-[#004B87] text-[#004B87] hover:bg-[#004B87] hover:text-white text-xs sm:text-sm font-semibold px-6 py-3.5 transition-colors cursor-pointer"
-                >
-                  <span>Request Batch / Syllabus</span>
-                </button>
+              <div className="space-y-3.5 text-sm sm:text-base text-[#4a4a46] leading-relaxed">
+                <p>
+                  Training is an essential part of education and professional work to empower
+                  students and industry teams with the practical skills required across the food
+                  sector.
+                </p>
+                <p>
+                  We structure our food industry training into three focused disciplines:{" "}
+                  <strong className="text-[#161616]">Industrial Training</strong>,{" "}
+                  <strong className="text-[#161616]">Food Safety Training</strong>, and{" "}
+                  <strong className="text-[#161616]">Product Development Training</strong>.
+                </p>
+                <p>
+                  Each training program is conducted in{" "}
+                  <strong className="text-[#004B87]">Online and Offline</strong> (classroom,
+                  laboratory, and factory on-site) modes based on duration, cohort size, and
+                  operational necessity.
+                </p>
+                <p>
+                  We are pleased to include training as a core part of our{" "}
+                  <strong className="text-[#2E7D32]">Internship Program</strong>, helping learners
+                  develop hands-on knowledge across diverse food industries and real compliance
+                  requirements.
+                </p>
               </div>
 
-              <p className="text-xs text-[#4a4a46] pt-2 border-t border-[#E6E2D8]">
-                <strong className="text-[#161616]">Academic Transparency:</strong> Haridra modules bridge university syllabi and plant practice; we do not award university degrees. Select corporate awards fall under EOSH UK accredited scope.
-              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                <div className="p-3.5 bg-[#ffffff] border border-[#E6E2D8] flex items-center gap-2.5 text-xs font-semibold text-[#161616]">
+                  <Laptop className="w-4 h-4 text-[#004B87] shrink-0" />
+                  <span>Online &amp; Offline Modes</span>
+                </div>
+                <div className="p-3.5 bg-[#ffffff] border border-[#E6E2D8] flex items-center gap-2.5 text-xs font-semibold text-[#161616]">
+                  <GraduationCap className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                  <span>Internship Integrated</span>
+                </div>
+                <div className="p-3.5 bg-[#ffffff] border border-[#E6E2D8] flex items-center gap-2.5 text-xs font-semibold text-[#161616]">
+                  <ShieldCheck className="w-4 h-4 text-[#004B87] shrink-0" />
+                  <span>Industry Verified Syllabi</span>
+                </div>
+              </div>
             </div>
 
             <div className="lg:col-span-5 space-y-3">
-              <div className="relative h-[320px] sm:h-[380px] border border-[#E6E2D8] overflow-hidden bg-[#F4F1EA]">
+              <div className="relative h-[280px] sm:h-[340px] border border-[#E6E2D8] overflow-hidden bg-[#F4F1EA]">
                 <Image
-                  src="/images/gallery/haridra-training-center-stage.jpg"
-                  alt="Haridra Food Safety Assurance Training Session"
+                  src="/images/food-safety-training-lab.jpg"
+                  alt="Haridra Food Safety Training and Practical Quality Lab"
                   fill
                   className="object-cover"
                   priority
@@ -272,27 +470,211 @@ export default function TrainingHubView({
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 bg-[#ffffff] border border-[#E6E2D8] px-4 py-3 text-xs">
                 <div className="flex items-center gap-2 font-semibold text-[#161616]">
-                  <ShieldCheck className="w-4 h-4 text-[#2E7D32] shrink-0" />
-                  <span>Audit-Backed Technical Mentors</span>
+                  <CheckCircle2 className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                  <span>Audit-Backed Mentors &amp; Practical Labs</span>
                 </div>
                 <span className="font-mono text-[11px] uppercase tracking-wider text-[#004B87] font-semibold">
-                  Concessions Available
+                  {allCourses.length} Total Modules
                 </span>
               </div>
             </div>
           </div>
 
+          {/* 3 Prominent Training Track Action Buttons */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            {TRAINING_TRACKS.map((track) => {
+              const Icon = track.icon;
+              const isSelected = catalogFilter === track.id;
+              return (
+                <button
+                  key={track.id}
+                  type="button"
+                  onClick={() => handleTrackSelect(track.id)}
+                  className={`group text-left px-6 py-5 border transition-all cursor-pointer flex items-center justify-between gap-4 ${
+                    isSelected
+                      ? "bg-[#2E7D32] border-[#2E7D32] text-white shadow-sm"
+                      : "bg-[#004B87] border-[#004B87] text-white hover:bg-[#2E7D32] hover:border-[#2E7D32]"
+                  }`}
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="w-10 h-10 bg-white/15 flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5 text-white" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-base font-heading font-semibold block leading-snug">
+                        {track.title}
+                      </span>
+                      <span className="text-[11px] text-white/85 block truncate mt-0.5">
+                        Explore courses &amp; syllabus
+                      </span>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-white shrink-0 group-hover:translate-x-1 transition-transform" />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION 2 — COURSE SEARCH BAR & CATALOG EXPLORER
+          ========================================================================= */}
+      <section
+        id="course-explorer"
+        className="py-14 lg:py-16 bg-[#F4F1EA] border-b border-[#E6E2D8]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          {/* Search & Filter Box */}
+          <div className="bg-[#ffffff] border border-[#E6E2D8] rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
+            <div className="flex flex-col md:flex-row gap-3">
+              {/* Main Search Input */}
+              <div className="relative flex-1">
+                <Search className="w-5 h-5 text-[#4a4a46] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  aria-label="Search all training courses"
+                  placeholder="Search courses by topic, skill, HACCP, industrial training, NPD, internship..."
+                  value={catalogSearch}
+                  onChange={(e) => setCatalogSearch(e.target.value)}
+                  className="w-full pl-12 pr-10 py-3.5 rounded-lg border border-[#CBD5E1] bg-[#FDFCF8] focus:bg-white text-sm text-[#161616] focus:outline-none focus:border-[#004B87]"
+                />
+                {catalogSearch && (
+                  <button
+                    type="button"
+                    onClick={() => setCatalogSearch("")}
+                    aria-label="Clear search"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#4a4a46] hover:text-[#161616] cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
+              {/* Delivery Mode / Internship Filter */}
+              <div className="w-full md:w-56 shrink-0">
+                <select
+                  aria-label="Filter by delivery mode"
+                  value={modeFilter}
+                  onChange={(e) => setModeFilter(e.target.value as ModeFilterId)}
+                  className="w-full h-full px-4 py-3.5 rounded-lg border border-[#CBD5E1] bg-[#FDFCF8] text-xs sm:text-sm font-medium text-[#161616] focus:outline-none focus:border-[#004B87]"
+                >
+                  <option value="all">All Modes (Online &amp; Offline)</option>
+                  <option value="online">Online Mode</option>
+                  <option value="offline">Offline / Lab / Plant</option>
+                  <option value="internship">Internship Included</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Category / Track Filter Pills */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-2">
+                {CATALOG_FILTER_TABS.map((tab) => {
+                  const isActive = catalogFilter === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => {
+                        setCatalogFilter(tab.id);
+                        setShowAllCourses(false);
+                      }}
+                      className={`px-3.5 py-2 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
+                        isActive
+                          ? "bg-[#004B87] border-[#004B87] text-white"
+                          : "bg-[#FDFCF8] border-[#E6E2D8] text-[#161616] hover:border-[#004B87]"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-3 text-xs text-[#4a4a46]">
+                <span>
+                  Showing <strong className="text-[#161616]">{visibleCatalogCourses.length}</strong>{" "}
+                  {isFilteringCatalog || showAllCourses
+                    ? `of ${searchedCourses.length} matching courses`
+                    : `featured courses (${allCourses.length} total)`}
+                </span>
+                {isFilteringCatalog && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCatalogSearch("");
+                      setCatalogFilter("all");
+                      setModeFilter("all");
+                    }}
+                    className="font-semibold text-[#004B87] hover:underline cursor-pointer"
+                  >
+                    Clear filters
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Search Results Course Grid */}
+          {visibleCatalogCourses.length === 0 ? (
+            <div className="bg-[#ffffff] border border-[#E6E2D8] rounded-xl p-12 text-center space-y-3">
+              <p className="text-base font-medium text-[#161616]">
+                No training courses matched your search.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setCatalogSearch("");
+                  setCatalogFilter("all");
+                  setModeFilter("all");
+                }}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#004B87] text-white text-xs font-semibold cursor-pointer"
+              >
+                Show All Courses
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {visibleCatalogCourses.map((course) => (
+                  <CourseCard key={course.id} course={course} />
+                ))}
+              </div>
+
+              {!isFilteringCatalog && searchedCourses.length > visibleCatalogCourses.length && (
+                <div className="text-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllCourses(true)}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md border border-[#004B87] bg-[#ffffff] text-[#004B87] hover:bg-[#004B87] hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    <span>View All {searchedCourses.length} Courses</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION 3 — PROGRAM ARCHITECTURE METRICS & DUAL PATHWAYS MATRIX
+          ========================================================================= */}
+      <section className="py-16 lg:py-20 bg-[#FDFCF8] border-b border-[#E6E2D8]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {/* 4-Column Program Architecture Strip */}
-          <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[#E6E2D8] bg-[#ffffff]">
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[#E6E2D8] bg-[#ffffff]">
             <div className="p-6 border-r border-b border-[#E6E2D8]">
               <p className="text-3xl font-heading font-semibold text-[#004B87]">
-                <AnimatedCounter value={`0${categories.length}`} />
+                <AnimatedCounter value="03" />
               </p>
               <p className="text-xs font-mono uppercase tracking-wider text-[#161616] font-semibold mt-1">
-                Degree Disciplines
+                Core Training Tracks
               </p>
               <p className="text-xs text-[#4a4a46] mt-1">
-                Food Tech, Agriculture, Food Science, Hotel Mgmt
+                Industrial, Food Safety &amp; Product Development
               </p>
             </div>
             <div className="p-6 border-r border-b border-[#E6E2D8]">
@@ -303,51 +685,44 @@ export default function TrainingHubView({
                 Academic Skill Modules
               </p>
               <p className="text-xs text-[#4a4a46] mt-1">
-                Hands-on industrial SOPs & testing workflows
+                Across {categories.length} university degree disciplines
               </p>
             </div>
             <div className="p-6 border-r border-b border-[#E6E2D8]">
               <p className="text-3xl font-heading font-semibold text-[#2E7D32]">
-                <AnimatedCounter value={professionalAwards.length} />
+                <AnimatedCounter value={allCourses.length} />
               </p>
               <p className="text-xs font-mono uppercase tracking-wider text-[#161616] font-semibold mt-1">
-                Professional Awards
+                Total Verified Courses
               </p>
               <p className="text-xs text-[#4a4a46] mt-1">
-                Catering, manufacturing, retail & QC management
+                Track courses, awards &amp; student syllabi
               </p>
             </div>
             <div className="p-6 border-r border-b border-[#E6E2D8]">
               <p className="text-3xl font-heading font-semibold text-[#2E7D32]">
-                3 Modes
+                Online &amp; Offline
               </p>
               <p className="text-xs font-mono uppercase tracking-wider text-[#161616] font-semibold mt-1">
-                Flexible Delivery
+                Flexible Delivery + Internships
               </p>
               <p className="text-xs text-[#4a4a46] mt-1">
-                On-Campus, Live Hybrid, On-Site Factory Cohorts
+                Live virtual, campus workshops &amp; factory cohorts
               </p>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* =========================================================================
-          SECTION 2 — DUAL PATHWAYS MATRIX (STUDENTS VS PROFESSIONALS)
-          ========================================================================= */}
-      <section className="py-16 lg:py-20 bg-[#F4F1EA] border-b border-[#E6E2D8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#004B87] block">
-                Structured Learning Tracks
+                Structured Learning Pathways
               </span>
               <h2 className="text-3xl sm:text-4xl font-heading font-normal text-[#161616] tracking-[-0.025em]">
                 Two specialized pathways for academia and industry
               </h2>
             </div>
             <p className="text-sm text-[#4a4a46] max-w-md">
-              Select the student pathway to strengthen placement readiness, or choose professional awards tailored to plant operations, catering, and auditing.
+              Select the student pathway to strengthen internship and placement readiness, or choose professional awards tailored to plant operations, catering, and auditing.
             </p>
           </div>
 
@@ -357,23 +732,23 @@ export default function TrainingHubView({
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#004B87]">
-                    Pathway 01 — University & College Cohorts
+                    Pathway 01 — University, College &amp; Intern Cohorts
                   </span>
                   <GraduationCap className="w-5 h-5 text-[#004B87] shrink-0" />
                 </div>
 
                 <h3 className="text-2xl font-heading font-medium text-[#161616]">
-                  Student Academic Skill Modules
+                  Student Academic Skill Modules &amp; Internships
                 </h3>
 
                 <p className="text-sm text-[#4a4a46] leading-relaxed">
-                  Bridges the divide between academic degree theory and commercial food plant realities. Covers real factory SOPs, lab quality testing, nutritional labeling regulations, and hospitality hygiene systems.
+                  Bridges the divide between academic degree theory and commercial food plant realities. Covers real factory SOPs, lab quality testing, product formulation, nutritional labeling regulations, and hospitality hygiene systems.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-xs text-[#161616]">
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-[#004B87] shrink-0" />
-                    <span>B.Tech Food Science & Tech</span>
+                    <span>B.Tech Food Science &amp; Tech</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-[#004B87] shrink-0" />
@@ -407,7 +782,7 @@ export default function TrainingHubView({
                   }}
                   className="text-xs font-semibold text-[#004B87] hover:underline cursor-pointer"
                 >
-                  Student / College Enquiry →
+                  Student / Internship Enquiry →
                 </button>
               </div>
             </div>
@@ -417,7 +792,7 @@ export default function TrainingHubView({
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#2E7D32]">
-                    Pathway 02 — Industry & Corporate Teams
+                    Pathway 02 — Industry &amp; Corporate Teams
                   </span>
                   <Briefcase className="w-5 h-5 text-[#2E7D32] shrink-0" />
                 </div>
@@ -433,19 +808,19 @@ export default function TrainingHubView({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-xs text-[#161616]">
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-[#2E7D32] shrink-0" />
-                    <span>QA / QC Executives & Lab Staff</span>
+                    <span>QA / QC Executives &amp; Lab Staff</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-[#2E7D32] shrink-0" />
-                    <span>Plant & Line Supervisors</span>
+                    <span>Plant &amp; Line Supervisors</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-[#2E7D32] shrink-0" />
-                    <span>Commercial Kitchens & Catering</span>
+                    <span>Commercial Kitchens &amp; Catering</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-[#2E7D32] shrink-0" />
-                    <span>Corporate & Retail Leadership</span>
+                    <span>Corporate &amp; Retail Leadership</span>
                   </div>
                 </div>
               </div>
@@ -476,11 +851,11 @@ export default function TrainingHubView({
       </section>
 
       {/* =========================================================================
-          SECTION 3 — ACADEMIC SPECIALIZATIONS EXPLORER (4 DEGREE DISCIPLINES)
+          SECTION 4 — ACADEMIC SPECIALIZATIONS EXPLORER (4 DEGREE DISCIPLINES)
           ========================================================================= */}
       <section
         id="academic-backgrounds"
-        className="py-16 lg:py-24 bg-[#FDFCF8] border-b border-[#E6E2D8]"
+        className="py-16 lg:py-24 bg-[#F4F1EA] border-b border-[#E6E2D8]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -585,65 +960,41 @@ export default function TrainingHubView({
                 {activeCategory.subjects.map((subject) => (
                   <article
                     key={subject.id}
-                    className="bg-[#ffffff] border border-[#E6E2D8] hover:border-[#004B87] transition-colors flex flex-col justify-between p-6 space-y-5"
+                    className="group flex flex-col justify-between bg-[#ffffff] rounded-xl overflow-hidden border border-[#E6E2D8] shadow-sm hover:shadow-md hover:border-[#004B87]/50 transition-all duration-300"
                   >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E6E2D8]">
-                        <span className="text-[11px] font-mono font-semibold text-[#004B87]">
-                          {subject.code}
-                        </span>
-                        <span className="text-[11px] font-mono uppercase tracking-wider text-[#2E7D32] font-semibold">
-                          Skill Module
-                        </span>
+                    <Link
+                      href={`/training-programs/${subject.slug}`}
+                      className="relative w-full h-52 overflow-hidden bg-[#F4F1EA] block shrink-0"
+                    >
+                      <Image
+                        src={subject.image || "/images/food-safety-training-lab.jpg"}
+                        alt={subject.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                      />
+                    </Link>
+
+                    <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+                      <div className="space-y-2.5">
+                        <h4 className="text-lg font-heading font-bold text-[#161616] group-hover:text-[#004B87] transition-colors leading-snug">
+                          <Link href={`/training-programs/${subject.slug}`}>
+                            {subject.title}
+                          </Link>
+                        </h4>
+                        <p className="text-sm text-[#4A4A46] leading-relaxed line-clamp-3">
+                          {subject.shortDescription}
+                        </p>
                       </div>
 
-                      <h4 className="text-lg font-heading font-semibold text-[#161616] leading-snug">
-                        {subject.title}
-                      </h4>
-
-                      <p className="text-xs sm:text-sm text-[#4a4a46] leading-relaxed line-clamp-3">
-                        {subject.shortDescription}
-                      </p>
-
-                      {subject.focusAreas && subject.focusAreas.length > 0 && (
-                        <ul className="space-y-1.5 pt-2">
-                          {subject.focusAreas.slice(0, 3).map((area, idx) => (
-                            <li
-                              key={idx}
-                              className="flex items-start gap-2 text-xs text-[#161616]"
-                            >
-                              <Check className="w-3.5 h-3.5 text-[#2E7D32] shrink-0 mt-0.5" />
-                              <span>{area}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-
-                    <div className="pt-4 border-t border-[#E6E2D8] flex items-center justify-between gap-2">
-                      <Link
-                        href={`/training-programs/${subject.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#004B87] hover:underline"
-                      >
-                        <BookOpen className="w-3.5 h-3.5" />
-                        <span>View Syllabus</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setEnquiryPathway("student");
-                          setFormData((prev) => ({
-                            ...prev,
-                            academic_background: activeCategory.degreeLabel,
-                            course_name: `${subject.title} (${subject.code})`
-                          }));
-                          scrollToSection("enquiry-section");
-                        }}
-                        className="px-3.5 py-2 bg-[#004B87] hover:bg-[#003366] text-white text-[11px] font-semibold transition-colors cursor-pointer"
-                      >
-                        Enquire
-                      </button>
+                      <div>
+                        <Link
+                          href={`/training-programs/${subject.slug}`}
+                          className="inline-flex items-center justify-center px-5 py-2.5 rounded-md border border-[#CBD5E1] text-xs font-semibold text-[#161616] hover:bg-[#004B87] hover:text-white hover:border-[#004B87] transition-colors"
+                        >
+                          Explore Now
+                        </Link>
+                      </div>
                     </div>
                   </article>
                 ))}
@@ -654,20 +1005,20 @@ export default function TrainingHubView({
       </section>
 
       {/* =========================================================================
-          SECTION 4 — PROFESSIONAL AWARDS CATALOG (12 PROGRAMS)
+          SECTION 5 — PROFESSIONAL AWARDS CATALOG (12 PROGRAMS)
           ========================================================================= */}
       <section
         id="professional-training"
-        className="py-16 lg:py-24 bg-[#F4F1EA] border-b border-[#E6E2D8]"
+        className="py-16 lg:py-24 bg-[#FDFCF8] border-b border-[#E6E2D8]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#2E7D32] block">
-                Vocational & Corporate Certification
+                Vocational &amp; Corporate Certification
               </span>
               <h2 className="text-3xl sm:text-4xl font-heading font-normal text-[#161616] tracking-[-0.025em]">
-                Professional Food Safety & Quality Awards
+                Professional Food Safety &amp; Quality Awards
               </h2>
               <p className="text-sm text-[#4a4a46]">
                 12 specialized awards engineered for manufacturing plants, catering facilities, retail compliance teams, and technical supervisors.
@@ -680,7 +1031,7 @@ export default function TrainingHubView({
               <input
                 type="text"
                 aria-label="Filter professional awards"
-                placeholder="Search title, code, keyword..."
+                placeholder="Search award title or keyword..."
                 value={awardSearch}
                 onChange={(e) => setAwardSearch(e.target.value)}
                 className="w-full pl-10 pr-4 py-3 bg-[#ffffff] border border-[#E6E2D8] text-xs text-[#161616] focus:outline-none focus:border-[#004B87]"
@@ -729,76 +1080,7 @@ export default function TrainingHubView({
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredAwards.map((award) => (
-                <article
-                  key={award.id}
-                  className={`bg-[#ffffff] border border-[#E6E2D8] border-t-4 ${
-                    award.is_eosh_accredited
-                      ? "border-t-[#2E7D32]"
-                      : "border-t-[#004B87]"
-                  } p-6 flex flex-col justify-between space-y-5 hover:border-[#004B87] transition-colors`}
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E6E2D8]">
-                      <span className="text-[11px] font-mono font-semibold text-[#004B87]">
-                        {award.code}
-                      </span>
-                      <span
-                        className={`text-[10px] font-mono uppercase tracking-wider font-semibold ${
-                          award.is_eosh_accredited ? "text-[#2E7D32]" : "text-[#4a4a46]"
-                        }`}
-                      >
-                        {award.is_eosh_accredited
-                          ? "EOSH UK Scope"
-                          : "Haridra Award"}
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg font-heading font-semibold text-[#161616] leading-snug">
-                      {award.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-[#4a4a46] leading-relaxed line-clamp-3">
-                      {award.short_description}
-                    </p>
-
-                    <div className="grid grid-cols-2 gap-2 pt-3 border-t border-[#E6E2D8] text-[11px] text-[#4a4a46]">
-                      <div className="flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 text-[#004B87] shrink-0" />
-                        <span className="truncate">{award.duration}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <Laptop className="w-3.5 h-3.5 text-[#2E7D32] shrink-0" />
-                        <span className="truncate">{award.delivery_mode}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-[#E6E2D8] flex items-center justify-between gap-3">
-                    <Link
-                      href={`/training-programs/${award.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#004B87] hover:underline"
-                    >
-                      <Layers className="w-3.5 h-3.5" />
-                      <span>Full Syllabus</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEnquiryPathway("professional");
-                        setFormData((prev) => ({
-                          ...prev,
-                          course_name: award.title
-                        }));
-                        scrollToSection("enquiry-section");
-                      }}
-                      className="px-4 py-2 bg-[#2E7D32] hover:bg-[#1B5E20] text-white text-[11px] font-semibold transition-colors cursor-pointer"
-                    >
-                      Enquire Now
-                    </button>
-                  </div>
-                </article>
+                <CourseCard key={award.id} course={award} />
               ))}
             </div>
           )}
@@ -809,7 +1091,7 @@ export default function TrainingHubView({
               <Award className="w-6 h-6 text-[#2E7D32] shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <h3 className="text-sm font-semibold text-[#161616] uppercase tracking-wider font-mono">
-                  Accreditation & Credential Transparency
+                  Accreditation &amp; Credential Transparency
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4a4a46] leading-relaxed max-w-3xl">
                   Only designated programs fall under official EOSH UK (European Organization for Safety and Health) accredited scope. All other technical programs and workshops are issued directly under Haridra Food Safety Assurance institutional standards, with fee concessions available for student and institutional cohorts.
@@ -828,9 +1110,9 @@ export default function TrainingHubView({
       </section>
 
       {/* =========================================================================
-          SECTION 5 — 4-STEP DELIVERY METHODOLOGY
+          SECTION 6 — 4-STEP DELIVERY METHODOLOGY
           ========================================================================= */}
-      <section className="py-16 lg:py-20 bg-[#FDFCF8] border-b border-[#E6E2D8]">
+      <section className="py-16 lg:py-20 bg-[#F4F1EA] border-b border-[#E6E2D8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl space-y-2">
             <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#004B87] block">
@@ -846,22 +1128,22 @@ export default function TrainingHubView({
               {
                 step: "01",
                 title: "Select Track",
-                desc: "Match an academic discipline module or professional award to your career trajectory or facility audit requirements."
+                desc: "Choose Industrial, Food Safety, or Product Development training aligned with your career or plant audit goals."
               },
               {
                 step: "02",
-                title: "Confirm Schedule",
-                desc: "Receive batch dates, delivery modes (on-campus, virtual, or on-site), and applicable academic concessions."
+                title: "Confirm Mode & Batch",
+                desc: "Select Online, Offline, or Internship-integrated cohorts with flexible scheduling and academic concessions."
               },
               {
                 step: "03",
                 title: "Practical Immersion",
-                desc: "Work directly through factory SOPs, hazard analysis simulations, and hygiene audit checklists with active auditors."
+                desc: "Work directly through factory SOPs, formulation labs, hazard simulations, and hygiene audit checklists."
               },
               {
                 step: "04",
                 title: "Verified Credential",
-                desc: "Complete objective module assessments to earn an institutional or EOSH-scoped certificate of competence."
+                desc: "Complete objective module or internship evaluations to earn an institutional or EOSH-scoped certificate."
               }
             ].map((item) => (
               <div
@@ -884,28 +1166,28 @@ export default function TrainingHubView({
       </section>
 
       {/* =========================================================================
-          SECTION 6 — INSTITUTIONAL PARTNERSHIPS SPLIT BANNER
+          SECTION 7 — INSTITUTIONAL PARTNERSHIPS SPLIT BANNER
           ========================================================================= */}
       <section className="bg-[#004B87] text-white border-b border-[#E6E2D8]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7 px-4 sm:px-6 lg:px-10 py-14 lg:py-20 space-y-6">
             <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-[#81C784]">
               <Building2 className="w-4 h-4" />
-              <span>University & Corporate MoUs</span>
+              <span>University &amp; Corporate MoUs</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl font-heading font-normal text-white leading-tight tracking-[-0.025em]">
-              Custom campus workshops and plant-wide training cohorts.
+              Custom campus workshops, internships and plant-wide training cohorts.
             </h2>
 
             <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-xl">
-              We partner with Deans, Placement Cells, and QA Heads to deliver guest lectures, Faculty Development Programs, and turnkey corporate batches scaled to your plant schedule.
+              We partner with Deans, Placement Cells, and QA Heads to deliver guest lectures, internship-integrated training, Faculty Development Programs, and turnkey corporate batches scaled to your schedule.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-white/95">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#81C784] shrink-0" />
-                <span>Campus Workshops & FDPs</span>
+                <span>Internship-Integrated Training</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#81C784] shrink-0" />
@@ -913,7 +1195,7 @@ export default function TrainingHubView({
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#81C784] shrink-0" />
-                <span>Placement Audit Readiness</span>
+                <span>Campus Workshops &amp; FDPs</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#81C784] shrink-0" />
@@ -954,7 +1236,7 @@ export default function TrainingHubView({
       </section>
 
       {/* =========================================================================
-          SECTION 7 — DUAL-PATHWAY ENQUIRY DESK
+          SECTION 8 — DUAL-PATHWAY ENQUIRY DESK
           ========================================================================= */}
       <section id="enquiry-section" className="py-16 lg:py-24 bg-[#FDFCF8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -963,13 +1245,13 @@ export default function TrainingHubView({
             <div className="lg:col-span-4 space-y-6">
               <div className="space-y-3">
                 <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#004B87] block">
-                  Registration & Syllabus Desk
+                  Registration &amp; Syllabus Desk
                 </span>
                 <h2 className="text-3xl font-heading font-normal text-[#161616] tracking-[-0.025em]">
                   Enquire About Training Programs
                 </h2>
                 <p className="text-sm text-[#4a4a46] leading-relaxed">
-                  Select your pathway to request batch dates, detailed curriculum outlines, or institutional concessions.
+                  Select your pathway to request online/offline batch dates, internship options, detailed curriculum outlines, or institutional concessions.
                 </p>
               </div>
 
@@ -984,11 +1266,11 @@ export default function TrainingHubView({
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-[#2E7D32] shrink-0 mt-0.5" />
-                    <span>Upcoming batch schedule & hybrid/on-site slots</span>
+                    <span>Online, offline &amp; internship cohort schedule</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-[#2E7D32] shrink-0 mt-0.5" />
-                    <span>Student & institutional batch concession details</span>
+                    <span>Student &amp; institutional batch concession details</span>
                   </li>
                 </ul>
               </div>
@@ -1008,7 +1290,7 @@ export default function TrainingHubView({
                   }`}
                 >
                   <GraduationCap className="w-4 h-4" />
-                  <span>Student / Academic Enquiry</span>
+                  <span>Student / Internship Enquiry</span>
                 </button>
                 <button
                   type="button"
@@ -1060,7 +1342,6 @@ export default function TrainingHubView({
                       <input
                         type="text"
                         required
-                        placeholder="e.g. Priya Sharma"
                         value={formData.full_name}
                         onChange={(e) =>
                           setFormData({ ...formData, full_name: e.target.value })
@@ -1076,7 +1357,6 @@ export default function TrainingHubView({
                       <input
                         type="email"
                         required
-                        placeholder="name@organization.com"
                         value={formData.email}
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
@@ -1092,13 +1372,38 @@ export default function TrainingHubView({
                       <input
                         type="tel"
                         required
-                        placeholder="+91 98765 43210"
                         value={formData.phone}
                         onChange={(e) =>
                           setFormData({ ...formData, phone: e.target.value })
                         }
                         className="w-full px-4 py-3 border border-[#E6E2D8] text-xs text-[#161616] focus:outline-none focus:border-[#004B87] bg-[#ffffff]"
                       />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-[#161616] uppercase tracking-wider block">
+                        Preferred Mode
+                      </label>
+                      <select
+                        value={formData.preferred_mode}
+                        onChange={(e) =>
+                          setFormData({ ...formData, preferred_mode: e.target.value })
+                        }
+                        className="w-full px-4 py-3 border border-[#E6E2D8] text-xs text-[#161616] focus:outline-none focus:border-[#004B87] bg-[#ffffff]"
+                      >
+                        <option value="Online & Offline (Flexible)">
+                          Online &amp; Offline (Flexible)
+                        </option>
+                        <option value="Online Live Interactive">
+                          Online Live Interactive
+                        </option>
+                        <option value="Offline (Classroom / Lab / Plant)">
+                          Offline (Classroom / Lab / Plant)
+                        </option>
+                        <option value="Internship-Integrated Program">
+                          Internship-Integrated Program
+                        </option>
+                      </select>
                     </div>
 
                     {enquiryPathway === "student" ? (
@@ -1110,7 +1415,6 @@ export default function TrainingHubView({
                           <input
                             type="text"
                             required
-                            placeholder="University / Institute name"
                             value={formData.institution_name}
                             onChange={(e) =>
                               setFormData({
@@ -1137,7 +1441,7 @@ export default function TrainingHubView({
                             className="w-full px-4 py-3 border border-[#E6E2D8] text-xs text-[#161616] focus:outline-none focus:border-[#004B87] bg-[#ffffff]"
                           >
                             <option value="B.Tech Food Science and Technology">
-                              B.Tech Food Science & Technology
+                              B.Tech Food Science &amp; Technology
                             </option>
                             <option value="B.Sc. Agriculture">B.Sc. Agriculture</option>
                             <option value="B.Sc. Food Science">B.Sc. Food Science</option>
@@ -1172,13 +1476,12 @@ export default function TrainingHubView({
                           </select>
                         </div>
 
-                        <div className="space-y-1.5 sm:col-span-2">
+                        <div className="space-y-1.5">
                           <label className="text-xs font-semibold text-[#161616] uppercase tracking-wider block">
-                            Module / Subject of Interest
+                            Training Track / Course of Interest
                           </label>
                           <input
                             type="text"
-                            placeholder="e.g. Food Safety and Hygiene (HFSA-BFST-01)"
                             value={formData.course_name}
                             onChange={(e) =>
                               setFormData({ ...formData, course_name: e.target.value })
@@ -1196,7 +1499,6 @@ export default function TrainingHubView({
                           <input
                             type="text"
                             required
-                            placeholder="Food Manufacturing / Catering / Retail Company"
                             value={formData.organization}
                             onChange={(e) =>
                               setFormData({ ...formData, organization: e.target.value })
@@ -1211,7 +1513,6 @@ export default function TrainingHubView({
                           </label>
                           <input
                             type="text"
-                            placeholder="e.g. QA Manager, Production Supervisor"
                             value={formData.designation}
                             onChange={(e) =>
                               setFormData({ ...formData, designation: e.target.value })
@@ -1249,9 +1550,9 @@ export default function TrainingHubView({
                           </select>
                         </div>
 
-                        <div className="space-y-1.5 sm:col-span-2">
+                        <div className="space-y-1.5">
                           <label className="text-xs font-semibold text-[#161616] uppercase tracking-wider block">
-                            Professional Award Program of Interest
+                            Program / Track of Interest
                           </label>
                           <select
                             value={formData.course_name}
@@ -1260,12 +1561,25 @@ export default function TrainingHubView({
                             }
                             className="w-full px-4 py-3 border border-[#E6E2D8] text-xs text-[#161616] focus:outline-none focus:border-[#004B87] bg-[#ffffff]"
                           >
-                            <option value="">-- Select Award Program --</option>
-                            {professionalAwards.map((a) => (
-                              <option key={a.id} value={a.title}>
-                                {a.title} ({a.code})
+                            <option value="">-- Select Training Program --</option>
+                            <optgroup label="Core Training Tracks">
+                              <option value="Industrial Training Track">
+                                Industrial Training Track
                               </option>
-                            ))}
+                              <option value="Food Safety Training Track">
+                                Food Safety Training Track
+                              </option>
+                              <option value="Product Development Training Track">
+                                Product Development Training Track
+                              </option>
+                            </optgroup>
+                            <optgroup label="Professional Awards">
+                              {professionalAwards.map((a) => (
+                                <option key={a.id} value={a.title}>
+                                  {a.title}
+                                </option>
+                              ))}
+                            </optgroup>
                             <option value="Custom Corporate Cohort">
                               Custom Corporate Cohort
                             </option>
@@ -1283,11 +1597,6 @@ export default function TrainingHubView({
                       </label>
                       <textarea
                         rows={4}
-                        placeholder={
-                          enquiryPathway === "student"
-                            ? "Please share syllabus, upcoming batch schedule, or college group concession details..."
-                            : "Please share corporate cohort pricing, custom SOP focus areas, or on-site dates..."
-                        }
                         value={formData.message}
                         onChange={(e) =>
                           setFormData({ ...formData, message: e.target.value })
@@ -1301,7 +1610,7 @@ export default function TrainingHubView({
                     <div className="flex items-center gap-2 text-xs text-[#4a4a46]">
                       <ShieldCheck className="w-4 h-4 text-[#2E7D32] shrink-0" />
                       <span>
-                        Used strictly for academic and corporate training coordination.
+                        Used strictly for academic, internship, and corporate training coordination.
                       </span>
                     </div>
 

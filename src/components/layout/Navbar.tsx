@@ -20,6 +20,7 @@ import {
   Factory,
   FileCheck2,
   Award,
+  FlaskConical,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -128,28 +129,28 @@ export default function Navbar() {
 
   const trainingList = [
     {
-      title: "Award in Food Safety Management",
-      href: "/training-programs/award-in-food-safety-management",
-      desc: "Advanced supervisory & corporate food safety governance",
-      icon: Award,
+      title: "Industrial Training",
+      href: "/training-programs?track=industrial#course-explorer",
+      desc: "Plant operations, QA/QC lab testing & internship cohorts",
+      icon: Factory,
     },
     {
-      title: "Award in Basic Food Safety",
-      href: "/training-programs/award-in-basic-food-safety",
-      desc: "Core hygiene rules, contamination control & food handling",
+      title: "Food Safety Training",
+      href: "/training-programs?track=food-safety#course-explorer",
+      desc: "HACCP, FSSAI hygiene, catering, retail & supervision",
       icon: ShieldCheck,
     },
     {
-      title: "Award in Food Quality Control (FQC)",
-      href: "/training-programs/award-in-food-quality-control-fqc",
-      desc: "Physicochemical testing, microbiological checks & QC logs",
-      icon: CheckCircle2,
+      title: "Product Development Training",
+      href: "/training-programs?track=product-development#course-explorer",
+      desc: "NPD formulation, sensory science, shelf-life & labeling",
+      icon: FlaskConical,
     },
     {
-      title: "Award in Food Safety Manufacturing",
-      href: "/training-programs/award-in-food-safety-manufacturing",
-      desc: "Production line hygiene, sanitation SOPs & line clearance",
-      icon: Factory,
+      title: "Professional Industry Awards",
+      href: "/training-programs#professional-training",
+      desc: "12 specialized awards for QA leads, teams & managers",
+      icon: Award,
     },
     {
       title: "Student Academic Specializations",
@@ -401,7 +402,7 @@ export default function Navbar() {
                           href="/training-programs"
                           className="flex items-center justify-between text-xs font-semibold text-[#004B87] hover:bg-[#FDFCF8] p-2 transition-colors"
                         >
-                          <span>Explore All 32 Courses &amp; Modules</span>
+                          <span>Explore All 40 Courses &amp; Modules</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
@@ -500,12 +501,12 @@ export default function Navbar() {
               {/* Desktop Right Actions */}
               <div className="hidden lg:flex items-center gap-4 shrink-0">
                 <a
-                  href="tel:+919791082789"
+                  href="tel:+919404963449"
                   className="hidden xl:flex items-center gap-2 text-[#161616] hover:text-[#004B87] transition-colors font-semibold text-sm whitespace-nowrap"
                   title="Call Haridra Assurance"
                 >
                   <PhoneCall className="w-4 h-4 text-[#004B87]" />
-                  <span>+91 97910 82789</span>
+                  <span>+91 9404963449</span>
                 </a>
 
                 <Link
@@ -537,7 +538,7 @@ export default function Navbar() {
 
                 <div className="flex items-center gap-2">
                   <a
-                    href="https://wa.me/919791082789"
+                    href="https://wa.me/919404963449"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2 bg-[#2E7D32] text-white hover:bg-[#004B87] transition-colors"
@@ -757,11 +758,11 @@ export default function Navbar() {
               {/* Minimal Bottom Action Footer */}
               <div className="px-6 py-6 border-t border-[#E6E2D8] flex flex-wrap items-center justify-center gap-5 text-xs shrink-0">
                 <a
-                  href="tel:+919791082789"
+                  href="tel:+919404963449"
                   className="inline-flex items-center gap-1.5 font-semibold text-[#004B87]"
                 >
                   <PhoneCall className="w-3.5 h-3.5" />
-                  <span>+91 97910 82789</span>
+                  <span>+91 9404963449</span>
                 </a>
                 <span className="text-[#E6E2D8]">|</span>
                 <button
@@ -831,7 +832,7 @@ export default function Navbar() {
                     SLA: Within 24 Hours
                   </span>
                   <div className="text-[11px] text-[#4a4a46] font-semibold mt-0.5">
-                    WhatsApp: 9791082789
+                    WhatsApp: 9404963449
                   </div>
                 </div>
               </div>
@@ -855,7 +856,7 @@ export default function Navbar() {
                     SLA: Within 48 Hours
                   </span>
                   <div className="text-[11px] text-[#4a4a46] font-semibold mt-0.5">
-                    Email: grievance@haridrafoodsafety.com
+                    Email: work@hfsaindia.com
                   </div>
                 </div>
               </div>

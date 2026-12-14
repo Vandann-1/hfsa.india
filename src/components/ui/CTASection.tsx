@@ -79,7 +79,7 @@ export default function CTASection({
             </Link>
 
             <a
-              href="https://wa.me/919791082789"
+              href="https://wa.me/919404963449"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-[#FDFCF8] hover:bg-white text-[#004B87] font-bold px-5 py-3.5 transition-colors text-xs uppercase tracking-wider"

@@ -40,7 +40,7 @@ export async function generateMetadata({
     return { title: "Program Not Found | Haridra Food Safety Assurance" };
   }
   return {
-    title: `${course.title} (${course.code}) | Training & Education | Haridra`,
+    title: `${course.title} | Training & Education | Haridra`,
     description: course.short_description
   };
 }
@@ -96,7 +96,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                       : "Professional Award")}
                 </span>
                 <span>/</span>
-                <span className="text-[#161616] font-semibold">{course.code}</span>
+                <span className="text-[#161616] font-semibold line-clamp-1">{course.title}</span>
               </nav>
 
               <div className="flex flex-wrap items-center gap-2.5">
@@ -123,6 +123,13 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                   <span className="inline-flex items-center gap-1.5 bg-[#2E7D32] text-white text-[11px] font-mono font-semibold uppercase tracking-wider px-3 py-1">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>EOSH UK Accredited Scope</span>
+                  </span>
+                )}
+
+                {course.internship_included && (
+                  <span className="inline-flex items-center gap-1.5 bg-[#004B87] text-white text-[11px] font-mono font-semibold uppercase tracking-wider px-3 py-1">
+                    <GraduationCap className="w-3.5 h-3.5" />
+                    <span>Internship Integrated</span>
                   </span>
                 )}
               </div>
@@ -157,10 +164,10 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
 
                 <div className="p-4 sm:p-5 border-r border-b border-[#E6E2D8]">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-[#4a4a46] flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-[#2E7D32]" /> Program Code
+                    <Layers className="w-3.5 h-3.5 text-[#2E7D32]" /> Program Track
                   </span>
-                  <p className="text-xs sm:text-sm font-mono font-semibold text-[#161616] mt-1">
-                    {course.code}
+                  <p className="text-xs sm:text-sm font-semibold text-[#161616] mt-1">
+                    {course.category_name || (isStudentSubject ? "Academic Module" : "Professional Training")}
                   </p>
                 </div>
 
@@ -404,8 +411,8 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                           className="group p-5 bg-[#ffffff] border border-[#E6E2D8] hover:border-[#004B87] transition-colors flex flex-col justify-between space-y-3"
                         >
                           <div className="space-y-1.5">
-                            <span className="text-[10px] font-mono font-semibold text-[#004B87]">
-                              {rel.code}
+                            <span className="text-[10px] font-mono uppercase tracking-wider font-semibold text-[#004B87]">
+                              {rel.category_name || (rel.program_type === "student_subject" ? "Academic Module" : "Professional Award")}
                             </span>
                             <h5 className="text-xs font-semibold text-[#161616] group-hover:text-[#004B87] line-clamp-2 leading-snug">
                               {rel.title}
@@ -441,8 +448,8 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                     defaultType={
                       isStudentSubject ? "student_training" : "professional_training"
                     }
-                    defaultSubject={`Enquiry for ${course.title} (${course.code})`}
-                    defaultCourseName={`${course.title} (${course.code})`}
+                    defaultSubject={`Enquiry for ${course.title}`}
+                    defaultCourseName={course.title}
                     sourceContext={`/training-programs/${course.slug}`}
                   />
                 </div>

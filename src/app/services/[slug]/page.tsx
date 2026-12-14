@@ -301,12 +301,19 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                     <p className="text-slate-300">
                       Our lead food safety consultants are available for immediate scoping discussions and plant walkthrough scheduling.
                     </p>
-                    <div className="pt-1">
+                    <div className="pt-1 flex flex-wrap items-center gap-2">
                       <a
-                        href="tel:+919791082789"
+                        href="tel:+919404963449"
                         className="font-bold text-white hover:text-fresh underline"
                       >
-                        Call Direct Desk: +91 97910 82789
+                        Call Direct Desk: +91 9404963449
+                      </a>
+                      <span className="text-slate-400">/</span>
+                      <a
+                        href="tel:+917709573367"
+                        className="font-bold text-white hover:text-fresh underline"
+                      >
+                        +91 7709573367
                       </a>
                     </div>
                   </div>
