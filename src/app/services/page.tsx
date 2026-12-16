@@ -29,7 +29,7 @@ export default async function ServicesPage() {
 
       <main className="flex-1">
         {/* Header Banner: Proper Clean White with All Black Text */}
-        <section className="bg-[#FDFCF8] py-14 sm:py-18 border-b border-surface-border">
+        <section className="bg-[#FDFCF8] py-14 sm:py-18">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f8fafc] border border-slate-300 text-xs font-bold text-black shadow-sm">
@@ -47,7 +47,7 @@ export default async function ServicesPage() {
         </section>
 
         {/* Services Grid */}
-        <section className="py-20 bg-surface-offwhite border-b border-surface-border">
+        <section className="py-20 bg-[#F4F1EA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-12 max-w-2xl space-y-2">
               <span className="text-xs font-bold uppercase tracking-widest text-[#161616] font-heading">
@@ -67,7 +67,7 @@ export default async function ServicesPage() {
         </section>
 
         {/* Advisory Matrix & Transparency Notice */}
-        <section className="py-20 bg-[#FDFCF8] border-b border-surface-border">
+        <section className="py-20 bg-[#FDFCF8]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="text-center space-y-3">
               <span className="text-xs font-bold uppercase tracking-widest text-[#161616] font-heading">
@@ -82,7 +82,7 @@ export default async function ServicesPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs leading-relaxed">
-              <div className="p-6 rounded-3xl bg-surface-offwhite border border-surface-border space-y-3">
+              <div className="p-6 rounded-3xl bg-[#F4F1EA] border border-surface-border space-y-3">
                 <div className="flex items-center gap-2 font-bold text-navy-900 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-forest shrink-0" />
                   <span>What Haridra Delivers</span>
@@ -96,7 +96,7 @@ export default async function ServicesPage() {
                 </ul>
               </div>
 
-              <div className="p-6 rounded-3xl bg-surface-offwhite border border-surface-border space-y-3">
+              <div className="p-6 rounded-3xl bg-[#F4F1EA] border border-surface-border space-y-3">
                 <div className="flex items-center gap-2 font-bold text-navy-900 text-sm">
                   <ShieldCheck className="w-4 h-4 text-corporate shrink-0" />
                   <span>Regulatory Boundaries</span>

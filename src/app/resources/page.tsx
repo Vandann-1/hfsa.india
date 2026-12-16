@@ -55,8 +55,8 @@ export default async function ResourcesPage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Header: Warm Ivory #FDFCF8 with All Black Text */}
-        <section className="bg-[#FDFCF8] py-14 sm:py-18 border-b border-surface-border">
+        {/* Header: Warm Stone #F4F1EA with All Black Text */}
+        <section className="bg-[#F4F1EA] py-14 sm:py-18">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f8fafc] border border-slate-300 text-xs font-bold text-black shadow-sm">
@@ -74,7 +74,7 @@ export default async function ResourcesPage() {
         </section>
 
         {/* Featured Editorial Banner */}
-        <section className="bg-[#FDFCF8] py-10 border-b border-surface-border">
+        <section className="bg-[#FDFCF8] py-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#FDFCF8] to-white border border-[#E6E2D8] flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-2">
@@ -100,14 +100,14 @@ export default async function ResourcesPage() {
         </section>
 
         {/* Articles Catalog */}
-        <section className="py-16 sm:py-20 bg-surface-offwhite border-b border-surface-border">
+        <section className="py-16 sm:py-20 bg-[#F4F1EA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <ResourceCatalog initialArticles={articles} />
           </div>
         </section>
 
         {/* SECTION: AUDIT TOOLS & SOP CHECKLISTS (#tools) */}
-        <section id="tools" className="py-16 sm:py-20 bg-[#FDFCF8] border-b border-surface-border scroll-mt-20">
+        <section id="tools" className="py-16 sm:py-20 bg-[#FDFCF8] scroll-mt-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-12 space-y-2">
               <span className="text-xs font-bold uppercase tracking-widest text-[#161616] font-heading">

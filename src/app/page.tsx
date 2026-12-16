@@ -122,7 +122,7 @@ export default async function HomePage() {
         <HeroSlider />
 
         {/* SECTION 1.1: ASYMMETRIC EDITORIAL MISSION BLOCK (BRCGS STYLE) */}
-        <section className="w-full bg-[#FDFCF8] border-b border-[#E6E2D8] py-16 sm:py-24 px-6 sm:px-12 lg:px-16">
+        <section className="w-full bg-[#FDFCF8] py-16 sm:py-24 px-6 sm:px-12 lg:px-16">
           <div className="max-w-7xl mx-auto">
             <div className="max-w-2xl mb-10 sm:mb-14">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-normal text-[#161616] tracking-[-0.035em] leading-[1.04]">
@@ -143,9 +143,9 @@ export default async function HomePage() {
         </section>
 
         {/* SECTION 1.2: SIGNATURE 50/50 EDITORIAL SPLIT COLOR BLOCK */}
-        <section className="w-full border-b border-[#E6E2D8]">
+        <section className="w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2">
-            <div className="bg-[#FDFCF8] text-[#161616] px-6 sm:px-12 lg:px-16 py-16 sm:py-20 border-b lg:border-b-0 lg:border-r border-[#E6E2D8] flex flex-col justify-center">
+            <div className="bg-[#F4F1EA] text-[#161616] px-6 sm:px-12 lg:px-16 py-16 sm:py-20 flex flex-col justify-center">
               <div className="max-w-lg space-y-5">
                 <h2 className="text-4xl sm:text-5xl font-heading font-normal text-[#161616] tracking-[-0.035em] leading-[1.05]">
                   Trusted proven assurance
@@ -170,11 +170,11 @@ export default async function HomePage() {
         </section>
 
         {/* SECTION 1.5: IMPACT NUMBERS / DATA STATS BAR */}
-        <section className="bg-[#FDFCF8] border-b border-[#E6E2D8]">
+        <section className="bg-[#FDFCF8] py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-2 lg:grid-cols-4 border-l border-[#E6E2D8]">
+            <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[#E6E2D8]">
               {stats.map((stat, sIdx) => (
-                <div key={sIdx} className="p-6 sm:p-8 border-r border-b lg:border-b-0 border-[#E6E2D8] bg-[#FDFCF8] hover:bg-[#F4F1EA] transition-colors">
+                <div key={sIdx} className="p-6 sm:p-8 border-r border-b border-[#E6E2D8] bg-[#FDFCF8] hover:bg-[#F4F1EA] transition-colors">
                   <div className="text-3xl sm:text-5xl font-heading font-normal tracking-[-0.03em] text-[#004B87] mb-2">
                     <AnimatedCounter value={stat.value} />
                   </div>
@@ -191,10 +191,10 @@ export default async function HomePage() {
         </section>
 
         {/* SECTION 2: CLEAN EDITORIAL COMPARISON - FOOD SAFETY VS FOOD QUALITY */}
-        <section className="py-16 sm:py-20 bg-[#FDFCF8] border-b border-[#E6E2D8]">
+        <section className="py-16 sm:py-20 bg-[#F4F1EA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             {/* Clean Split Header */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-[#E6E2D8] pb-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
               <div className="lg:col-span-6">
                 <h2 className="text-3xl sm:text-4xl font-heading font-normal tracking-[-0.03em] text-[#161616] leading-[1.08]">
                   Food Safety vs. Food Quality:{" "}
@@ -295,7 +295,7 @@ export default async function HomePage() {
         </section>
 
         {/* SECTION 3: PRACTICAL LABORATORY & INSPECTION TRAINING */}
-        <section className="py-16 sm:py-20 bg-[#FDFCF8]/50 border-b border-[#E6E2D8]">
+        <section className="py-16 sm:py-20 bg-[#FDFCF8]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               {/* Data & Content Column */}
@@ -399,9 +399,9 @@ export default async function HomePage() {
         </section>
 
         {/* SECTION 4: CORE ADVISORY SERVICES */}
-        <section className="py-20 bg-[#FDFCF8] border-b border-[#E6E2D8]">
+        <section className="py-20 bg-[#F4F1EA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 border-b border-[#E6E2D8] pb-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#004B87] block mb-2">
                   Comprehensive Offerings
@@ -436,9 +436,9 @@ export default async function HomePage() {
         </section>
 
         {/* SECTION 5: WHY HARIDRA ADVANTAGE */}
-        <section className="py-20 bg-[#FDFCF8]/60 border-b border-[#E6E2D8]">
+        <section className="py-20 bg-[#FDFCF8]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 border-b border-[#E6E2D8] pb-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
               <div className="max-w-2xl space-y-2">
                 <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#004B87]">
                   Why Partner With Us
@@ -474,9 +474,9 @@ export default async function HomePage() {
         </section>
 
         {/* SECTION 6: FEATURED TRAINING PROGRAMS */}
-        <section className="py-20 bg-[#FDFCF8] border-b border-[#E6E2D8]">
+        <section className="py-20 bg-[#F4F1EA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 border-b border-[#E6E2D8] pb-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
               <div>
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#004B87] mb-2">
                   <GraduationCap className="w-4 h-4" />
@@ -514,7 +514,7 @@ export default async function HomePage() {
             </div>
 
             {/* EOSH UK accreditation disclosure banner */}
-            <div className="mt-12 p-6 bg-[#F4F1EA] border border-[#E6E2D8] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="mt-12 p-6 bg-[#FFFFFF] border border-[#E6E2D8] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div className="flex items-start gap-3.5">
                 <div className="p-2.5 bg-[#004B87] text-white mt-0.5 shrink-0">
                   <Award className="w-5 h-5" />
@@ -539,9 +539,9 @@ export default async function HomePage() {
         </section>
 
         {/* SECTION 7: OUR 5-STAGE APPROACH */}
-        <section className="py-20 bg-[#FDFCF8]/50 border-b border-[#E6E2D8]">
+        <section className="py-20 bg-[#FDFCF8]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 border-b border-[#E6E2D8] pb-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
               <div className="space-y-2">
                 <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#004B87]">
                   Scientific Methodology
@@ -587,9 +587,9 @@ export default async function HomePage() {
         </section>
 
         {/* SECTION 8: INSIGHTS & KNOWLEDGE HUB */}
-        <section className="py-20 bg-[#FDFCF8] border-b border-[#E6E2D8]">
+        <section className="py-20 bg-[#F4F1EA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 border-b border-[#E6E2D8] pb-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#004B87] block mb-2">
                   Food Safety Knowledge Hub
@@ -624,9 +624,9 @@ export default async function HomePage() {
         </section>
 
         {/* SECTION 9: EVENT & TRAINING GALLERY PREVIEW */}
-        <section className="py-20 bg-[#FDFCF8] border-b border-[#E6E2D8]">
+        <section className="py-20 bg-[#FDFCF8]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 border-b border-[#E6E2D8] pb-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
               <div>
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#004B87] mb-2">
                   <Camera className="w-4 h-4 text-[#004B87]" />

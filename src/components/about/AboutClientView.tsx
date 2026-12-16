@@ -268,7 +268,7 @@ export default function AboutClientView({ team }: AboutClientViewProps) {
           ========================================================================= */}
       <section
         id="overview"
-        className="scroll-mt-6 py-16 lg:py-24 bg-[#FDFCF8] border-b border-[#E6E2D8]"
+        className="scroll-mt-6 py-16 lg:py-24 bg-[#FDFCF8]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {/* Bold Lead Statement (SGS-style opening assertion) */}
@@ -278,7 +278,7 @@ export default function AboutClientView({ team }: AboutClientViewProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pt-4 border-t border-[#E6E2D8]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pt-2">
             <div className="lg:col-span-7 space-y-5 pt-2">
               <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#004B87] block">
                 Our Background &amp; Purpose
@@ -367,11 +367,11 @@ export default function AboutClientView({ team }: AboutClientViewProps) {
           ========================================================================= */}
       <section
         id="mission"
-        className="scroll-mt-6 w-full border-b border-[#E6E2D8]"
+        className="scroll-mt-6 w-full"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2">
           {/* Left Panel: Vision in Corporate Blue */}
-          <div className="bg-[#004B87] text-white px-6 sm:px-12 lg:px-16 py-16 sm:py-20 flex flex-col justify-between space-y-8 border-b lg:border-b-0 lg:border-r border-[#E6E2D8]">
+          <div className="bg-[#004B87] text-white px-6 sm:px-12 lg:px-16 py-16 sm:py-20 flex flex-col justify-between space-y-8">
             <div className="max-w-xl space-y-5">
               <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-[#81C784]">
                 <Target className="w-4 h-4" />
@@ -448,7 +448,7 @@ export default function AboutClientView({ team }: AboutClientViewProps) {
           ========================================================================= */}
       <section
         id="figures"
-        className="scroll-mt-6 py-16 lg:py-20 bg-[#FDFCF8] border-b border-[#E6E2D8]"
+        className="scroll-mt-6 py-16 lg:py-20 bg-[#FDFCF8]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -499,7 +499,7 @@ export default function AboutClientView({ team }: AboutClientViewProps) {
           ========================================================================= */}
       <section
         id="accreditations"
-        className="scroll-mt-6 py-16 lg:py-24 bg-[#F4F1EA] border-b border-[#E6E2D8]"
+        className="scroll-mt-6 py-16 lg:py-24 bg-[#F4F1EA]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -580,7 +580,7 @@ export default function AboutClientView({ team }: AboutClientViewProps) {
           ========================================================================= */}
       <section
         id="capabilities"
-        className="scroll-mt-6 py-16 lg:py-24 bg-[#FDFCF8] border-b border-[#E6E2D8]"
+        className="scroll-mt-6 py-16 lg:py-24 bg-[#FDFCF8]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           {/* Sectors & Field Evidence Split */}
@@ -643,7 +643,7 @@ export default function AboutClientView({ team }: AboutClientViewProps) {
 
           {/* 5-Stage Operating Model */}
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E6E2D8] pb-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#2E7D32] block mb-1">
                   Execution Methodology
@@ -687,7 +687,7 @@ export default function AboutClientView({ team }: AboutClientViewProps) {
           ========================================================================= */}
       <section
         id="team"
-        className="scroll-mt-6 py-16 lg:py-24 bg-[#F4F1EA] border-b border-[#E6E2D8]"
+        className="scroll-mt-6 py-16 lg:py-24 bg-[#F4F1EA]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -744,7 +744,7 @@ export default function AboutClientView({ team }: AboutClientViewProps) {
           ========================================================================= */}
       <section
         id="principles"
-        className="scroll-mt-6 py-16 lg:py-24 bg-[#FDFCF8] border-b border-[#E6E2D8]"
+        className="scroll-mt-6 py-16 lg:py-24 bg-[#FDFCF8]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-2xl space-y-2">

@@ -74,7 +74,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
         {/* =========================================================================
             SECTION 1 — EDITORIAL COURSE HEADER
             ========================================================================= */}
-        <section className="bg-[#FDFCF8] border-b border-[#E6E2D8]">
+        <section className="bg-[#F4F1EA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
             <div className="max-w-4xl space-y-6">
               {/* Breadcrumb */}

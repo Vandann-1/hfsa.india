@@ -66,9 +66,9 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
     <>
       <Navbar />
 
-      <main className="flex-1 bg-surface-offwhite">
+      <main className="flex-1 bg-[#F4F1EA]">
         {/* Article Header: Proper Clean White with All Black Text */}
-        <section className="bg-[#FDFCF8] py-14 sm:py-16 border-b border-surface-border">
+        <section className="bg-[#FDFCF8] py-14 sm:py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <Link
               href="/resources"

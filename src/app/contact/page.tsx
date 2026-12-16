@@ -58,7 +58,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
         {/* =====================================================================
             HERO BANNER — CONTACT US
            ===================================================================== */}
-        <section className="relative bg-[#002B4E] text-white border-b border-[#E6E2D8] overflow-hidden">
+        <section className="relative bg-[#002B4E] text-white overflow-hidden">
           <Image
             src="/images/food-safety-consultant.jpg"
             alt="Haridra Food Safety Assurance Contact Banner"
@@ -90,7 +90,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
         {/* =====================================================================
             3-CARD CENTERED CONTACT MATRIX (ONE REGISTERED OFFICE ONLY)
            ===================================================================== */}
-        <section className="py-14 lg:py-16 bg-[#FDFCF8] border-b border-[#E6E2D8]">
+        <section className="py-14 lg:py-16 bg-[#FDFCF8]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Card 1: Registered Head Office (Single Office Only) */}
@@ -178,7 +178,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
         {/* =====================================================================
             CENTERED CONTACT FORM SECTION
            ===================================================================== */}
-        <section className="py-14 lg:py-20 bg-[#F4F1EA] border-b border-[#E6E2D8]">
+        <section className="py-14 lg:py-20 bg-[#F4F1EA]">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="text-center space-y-2">
               <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#2E7D32] block">

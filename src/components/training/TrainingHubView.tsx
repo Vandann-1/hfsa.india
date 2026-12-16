@@ -372,7 +372,7 @@ export default function TrainingHubView({
       {/* =========================================================================
           SECTION 1 — FOOD SAFETY TRAININGS HERO BANNER & 3-TRACK LAUNCHER
           ========================================================================= */}
-      <section className="relative bg-[#002B4E] text-white border-b border-[#E6E2D8] overflow-hidden">
+      <section className="relative bg-[#002B4E] text-white overflow-hidden">
         <Image
           src="/images/gallery/haridra-training-center-stage.jpg"
           alt="Haridra Food Safety Trainings Center"
@@ -401,7 +401,7 @@ export default function TrainingHubView({
         </div>
       </section>
 
-      <section className="bg-[#FDFCF8] border-b border-[#E6E2D8]">
+      <section className="bg-[#FDFCF8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-10">
           {/* Split Overview: Text Left, Training Visual Right */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -522,7 +522,7 @@ export default function TrainingHubView({
           ========================================================================= */}
       <section
         id="course-explorer"
-        className="py-14 lg:py-16 bg-[#F4F1EA] border-b border-[#E6E2D8]"
+        className="py-14 lg:py-16 bg-[#F4F1EA]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           {/* Search & Filter Box */}
@@ -662,7 +662,7 @@ export default function TrainingHubView({
       {/* =========================================================================
           SECTION 3 — PROGRAM ARCHITECTURE METRICS & DUAL PATHWAYS MATRIX
           ========================================================================= */}
-      <section className="py-16 lg:py-20 bg-[#FDFCF8] border-b border-[#E6E2D8]">
+      <section className="py-16 lg:py-20 bg-[#FDFCF8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {/* 4-Column Program Architecture Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[#E6E2D8] bg-[#ffffff]">
@@ -855,7 +855,7 @@ export default function TrainingHubView({
           ========================================================================= */}
       <section
         id="academic-backgrounds"
-        className="py-16 lg:py-24 bg-[#F4F1EA] border-b border-[#E6E2D8]"
+        className="py-16 lg:py-24 bg-[#F4F1EA]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -1009,7 +1009,7 @@ export default function TrainingHubView({
           ========================================================================= */}
       <section
         id="professional-training"
-        className="py-16 lg:py-24 bg-[#FDFCF8] border-b border-[#E6E2D8]"
+        className="py-16 lg:py-24 bg-[#FDFCF8]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -1112,7 +1112,7 @@ export default function TrainingHubView({
       {/* =========================================================================
           SECTION 6 — 4-STEP DELIVERY METHODOLOGY
           ========================================================================= */}
-      <section className="py-16 lg:py-20 bg-[#F4F1EA] border-b border-[#E6E2D8]">
+      <section className="py-16 lg:py-20 bg-[#F4F1EA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl space-y-2">
             <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#004B87] block">
@@ -1168,7 +1168,7 @@ export default function TrainingHubView({
       {/* =========================================================================
           SECTION 7 — INSTITUTIONAL PARTNERSHIPS SPLIT BANNER
           ========================================================================= */}
-      <section className="bg-[#004B87] text-white border-b border-[#E6E2D8]">
+      <section className="bg-[#004B87] text-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7 px-4 sm:px-6 lg:px-10 py-14 lg:py-20 space-y-6">
             <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-[#81C784]">

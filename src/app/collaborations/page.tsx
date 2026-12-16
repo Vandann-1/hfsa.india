@@ -62,7 +62,7 @@ export default function CollaborationsPage() {
 
       <main className="flex-1">
         {/* Header: Warm Ivory #FDFCF8 with All Black Text */}
-        <section className="bg-[#FDFCF8] py-14 sm:py-18 border-b border-surface-border">
+        <section className="bg-[#FDFCF8] py-14 sm:py-18">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f8fafc] border border-slate-300 text-xs font-bold text-black shadow-sm">
@@ -80,7 +80,7 @@ export default function CollaborationsPage() {
         </section>
 
         {/* Core Pillars */}
-        <section className="py-20 bg-surface-offwhite border-b border-surface-border">
+        <section className="py-20 bg-[#F4F1EA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
               <span className="text-xs font-bold uppercase tracking-widest text-[#161616] font-heading">
@@ -124,7 +124,7 @@ export default function CollaborationsPage() {
         </section>
 
         {/* Partnership Transparency & Application Form */}
-        <section className="py-20 bg-[#FDFCF8] border-b border-surface-border">
+        <section className="py-20 bg-[#FDFCF8]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               
@@ -141,21 +141,21 @@ export default function CollaborationsPage() {
                 </p>
 
                 <div className="space-y-4 pt-2">
-                  <div className="p-4 rounded-2xl bg-surface-offwhite border border-surface-border space-y-1">
+                  <div className="p-4 rounded-2xl bg-[#F4F1EA] border border-surface-border space-y-1">
                     <div className="text-sm font-bold text-navy-900">1. Consultative Scoping</div>
                     <div className="text-xs text-text-secondary">
                       Our academic liaison team meets with Department Heads and Deans to evaluate curriculum goals and identify certification needs.
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-surface-offwhite border border-surface-border space-y-1">
+                  <div className="p-4 rounded-2xl bg-[#F4F1EA] border border-surface-border space-y-1">
                     <div className="text-sm font-bold text-navy-900">2. Formal MoU Signing</div>
                     <div className="text-xs text-text-secondary">
                       Clear definition of annual cohort sizes, value-added certification courses, and subsidized student fees.
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-surface-offwhite border border-surface-border space-y-1">
+                  <div className="p-4 rounded-2xl bg-[#F4F1EA] border border-surface-border space-y-1">
                     <div className="text-sm font-bold text-navy-900">3. Co-Branded Academic Delivery</div>
                     <div className="text-xs text-text-secondary">
                       Workshops delivered by seasoned lead auditors with comprehensive toolkits, case studies, and examination credentials.

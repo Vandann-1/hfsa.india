@@ -67,8 +67,8 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
       <Navbar />
 
       <main className="flex-1">
-        {/* Service Hero - Clean White with Solid Black Text */}
-        <section className="bg-[#FDFCF8] text-black py-14 sm:py-20 border-b border-surface-border relative overflow-hidden">
+        {/* Service Hero - Clean Warm Stone with Solid Black Text */}
+        <section className="bg-[#F4F1EA] text-black py-14 sm:py-20 relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-300 text-xs font-bold text-black">
@@ -103,7 +103,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         </section>
 
         {/* Content & Layout Grid */}
-        <section className="py-20 bg-surface-offwhite border-b border-surface-border">
+        <section className="py-20 bg-[#FDFCF8]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
               

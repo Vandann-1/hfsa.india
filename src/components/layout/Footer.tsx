@@ -107,10 +107,24 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright & Compliance Line */}
-        <div className="py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs text-neutral-400">
-          <p className="text-neutral-300 shrink-0">
-            © {currentYear} Haridra Food Safety Assurance Pvt. Ltd. All rights reserved.
-          </p>
+        <div className="py-6 flex flex-col gap-2.5 text-xs text-neutral-400">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+            <p className="text-neutral-300">
+              © {currentYear} Haridra Food Safety Assurance Pvt. Ltd. All rights reserved.
+            </p>
+            <p className="text-neutral-400">
+              Designed &amp; Managed by{" "}
+              <a
+                href="https://www.v2labsglobal.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-white font-semibold hover:text-[#81C784] transition-colors underline decoration-neutral-600 underline-offset-4 hover:decoration-[#81C784]"
+              >
+                <span>V2 Labs Global</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+              </a>
+            </p>
+          </div>
           <p className="text-[11px] text-neutral-500">
             Independent technical advisory &amp; skill training organization; EOSH UK accreditation applies strictly to designated scoped qualifications.
           </p>

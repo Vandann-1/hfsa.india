@@ -20,10 +20,10 @@ export default function CTASection({
   secondaryBtnLink = "/contact?type=training",
 }: CTASectionProps) {
   return (
-    <section className="w-full border-t border-[#E6E2D8]">
+    <section className="w-full">
       <div className="grid grid-cols-1 lg:grid-cols-2">
-        {/* Left Panel: Warm Cream (#FDFCF8) with Ink Black Typography */}
-        <div className="bg-[#FDFCF8] text-[#161616] px-6 sm:px-12 lg:px-16 py-16 sm:py-20 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#E6E2D8]">
+        {/* Left Panel: Warm Stone (#F4F1EA) with Ink Black Typography */}
+        <div className="bg-[#F4F1EA] text-[#161616] px-6 sm:px-12 lg:px-16 py-16 sm:py-20 flex flex-col justify-between">
           <div className="max-w-xl space-y-5">
             <span className="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-[#2E7D32]">
               Institutional Food Safety &amp; Quality Excellence

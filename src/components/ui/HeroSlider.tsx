@@ -189,10 +189,10 @@ export default function HeroSlider() {
       {/* ========================================================= */}
       {/* 2. CERTIFICATES & ACCREDITATIONS SHOWCASE (DESKTOP/TABLET) */}
       {/* ========================================================= */}
-      <section className="hidden md:block w-full bg-[#FDFCF8] border-b border-[#E6E2D8] py-14 sm:py-16 px-4 sm:px-6 lg:px-12">
+      <section className="hidden md:block w-full bg-[#FDFCF8] py-14 sm:py-16 px-4 sm:px-6 lg:px-12">
         <div className="max-w-7xl mx-auto space-y-10">
           {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E6E2D8] pb-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-2xl space-y-2">
               <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#004B87]">
                 <Award className="w-4 h-4 text-[#004B87]" />
@@ -271,9 +271,9 @@ export default function HeroSlider() {
       {/* ========================================================= */}
       {/* 4. FOOD SAFETY IN ACTION (PHOTOS OF FOOD & AUDIT WORK)    */}
       {/* ========================================================= */}
-      <section className="w-full bg-[#FDFCF8] border-b border-[#E6E2D8] py-14 sm:py-16 px-4 sm:px-6 lg:px-12">
+      <section className="w-full bg-[#F4F1EA] py-14 sm:py-16 px-4 sm:px-6 lg:px-12">
         <div className="max-w-7xl mx-auto space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E6E2D8] pb-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#004B87] mb-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#004B87]" />
